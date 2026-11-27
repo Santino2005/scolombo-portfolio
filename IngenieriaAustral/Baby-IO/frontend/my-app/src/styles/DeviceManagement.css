@@ -41,11 +41,11 @@
 }
 
 .sensor-icon::before {
-    content: "📱";
+    content: "";
 }
 
 .music-icon::before {
-    content: "🎵";
+    content: "";
 }
 
 /* Loading and Error Styles */

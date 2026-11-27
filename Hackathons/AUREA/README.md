@@ -1,13 +1,13 @@
 # AUREA – Automatización académica sobre SIU Guaraní y Moodle
 
 > **HackAI 2026 · Universidad Austral**
-> 🇪🇸 [Español](#-español) | 🇬🇧 [English](#-english)
+> [Español](#español) | [English](#english)
 
-▶️ [Ver el video de la demo](./media/aurea-demo.mp4) (1 min, datos sintéticos)
+[Ver el video de la demo](./media/aurea-demo.mp4) (1 min, datos sintéticos)
 
 ---
 
-## 🇪🇸 Español
+## Español
 
 ### Qué es
 AUREA es una capa sobre **SIU Guaraní** y **Moodle** que saca trabajo manual de la operación académica de la universidad. Su primer flujo da de baja a un alumno del aula del campus cuando SIU registra que aprobó la materia, y deja asentado por qué. Alrededor de ese flujo crecieron tres vistas:
@@ -38,7 +38,7 @@ El repositorio del equipo es **privado** ([HackAI2026/AUREA](https://github.com/
 
 ---
 
-## 🇬🇧 English
+## English
 
 ### What it is
 AUREA is a layer over **SIU Guaraní** and **Moodle** that removes manual work from the university's academic operations. Its first workflow removes a student from a campus course once SIU records that they passed it, and records why. Three views grew around it:

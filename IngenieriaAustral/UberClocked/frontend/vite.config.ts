@@ -44,7 +44,7 @@ export default defineConfig({
 
     projects: [
       /**
-       * ✅ UNIT TESTS (coverage source)
+       * UNIT TESTS (coverage source)
        */
       {
         extends: true,
@@ -54,7 +54,7 @@ export default defineConfig({
       },
 
       /**
-       * ✅ STORYBOOK TESTS (browser, optional coverage)
+       * STORYBOOK TESTS (browser, optional coverage)
        */
       {
         extends: true,

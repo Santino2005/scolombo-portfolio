@@ -167,6 +167,6 @@ export function verifyPreviewNetwork(networkId: string): { isPreview: boolean; w
     isPreview,
     warningMsg: isPreview
       ? null
-      : `⚠️ Advertencia: Red actual ('${networkId}') no es Midnight Preview. Cambia a la red Preview en tu wallet Lace.`
+      : `Advertencia: Red actual ('${networkId}') no es Midnight Preview. Cambia a la red Preview en tu wallet Lace.`
   };
 }

@@ -87,7 +87,7 @@ export default function AdminPostsPage() {
     try {
       const token = await getAccessTokenSilently();
       await deletePost(token, id);
-      window.location.reload(); // ✅ refresh literal
+      window.location.reload(); // refresh literal
     } catch (e: any) {
       alert(e.message ?? "Could not delete post");
     } finally {

@@ -79,7 +79,7 @@ export interface CreateWalletOptions {
 
 function warnRestoreFailure(kind: ChildKind, err: unknown): void {
   const msg = err instanceof Error ? err.message : String(err);
-  process.stderr.write(`  ⚠ Could not restore ${kind} wallet state (${msg}); falling back to fresh sync.\n`);
+  process.stderr.write(`  Could not restore ${kind} wallet state (${msg}); falling back to fresh sync.\n`);
 }
 
 /**
@@ -187,7 +187,7 @@ export async function persistWalletState(
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      process.stderr.write(`  ⚠ Could not serialize ${kind} wallet state (${msg}); next run will re-sync.\n`);
+      process.stderr.write(`  Could not serialize ${kind} wallet state (${msg}); next run will re-sync.\n`);
     }
   }
 

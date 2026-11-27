@@ -75,7 +75,7 @@ const zkConfigPath = path.resolve(__dirname, '..', 'contracts', 'managed', 'hell
 const contractPath = path.join(zkConfigPath, 'contract', 'index.js');
 
 if (!fs.existsSync(contractPath)) {
-  console.error('\n❌ Contract not compiled! Run: npm run compile\n');
+  console.error('\nContract not compiled! Run: npm run compile\n');
   process.exit(1);
 }
 
@@ -147,12 +147,12 @@ async function main() {
   }
 
   console.log('  Syncing with network...');
-  console.log('  ℹ  This may take several minutes depending on network size.');
+  console.log('  This may take several minutes depending on network size.');
   console.log('     RPC disconnection messages during sync are normal and can be safely ignored.\n');
   const syncStart = Date.now();
   const syncInterval = setInterval(() => {
     const elapsed = Math.round((Date.now() - syncStart) / 1000);
-    process.stdout.write(`\r  ⏳ Still syncing... (${elapsed}s elapsed)   `);
+    process.stdout.write(`\r  Still syncing... (${elapsed}s elapsed)   `);
   }, 5000);
   const state = await walletCtx.wallet.waitForSyncedState();
   clearInterval(syncInterval);
@@ -168,7 +168,7 @@ async function main() {
 
   if (network === 'undeployed' && balance === 0n) {
     console.error(
-      '\n❌ Genesis-seed wallet has zero NIGHT. The devnet preset may not have minted to it.\n' +
+      '\nGenesis-seed wallet has zero NIGHT. The devnet preset may not have minted to it.\n' +
         '   Check `docker compose ps` and `docker compose logs node`. Then `docker compose down -v` and retry.\n',
     );
     await walletCtx.wallet.stop();
@@ -204,7 +204,7 @@ async function main() {
           break;
         }
         if (Date.now() - start > timeoutMs) {
-          console.log(`\n  ❌ Funding not received within ${Math.round(timeoutMs / 60_000)} min.`);
+          console.log(`\n  Funding not received within ${Math.round(timeoutMs / 60_000)} min.`);
           console.log(`  Address: ${address}`);
           console.log(`  Faucet:  ${networkConfig.faucet}`);
           console.log('  Re-run setup after funding — your seed is preserved.\n');
@@ -257,7 +257,7 @@ async function main() {
   console.log('  Checking proof server...');
   const proofServerReady = await waitForProofServer();
   if (!proofServerReady) {
-    console.log('\n  ❌ Proof server not responding. Run: docker compose up -d\n');
+    console.log('\n  Proof server not responding. Run: docker compose up -d\n');
     await walletCtx.wallet.stop();
     process.exit(1);
   }
@@ -329,7 +329,7 @@ async function main() {
         (fullError.includes('Failed to connect to Proof Server') ||
           fullError.includes('connect ECONNREFUSED 127.0.0.1:6300'))
       ) {
-        console.log('  ❌ Proof server unreachable. Run: docker compose up -d\n');
+        console.log('  Proof server unreachable. Run: docker compose up -d\n');
         await walletCtx.wallet.stop();
         process.exit(1);
       }
@@ -341,11 +341,11 @@ async function main() {
           if (attempt === 1) {
             console.log(`  Still generating DUST, retrying in ${RETRY_DELAY_MS / 1000}s...`);
           } else {
-            console.log(`  ⏳ DUST balance: ${dustBalance.toLocaleString()} (attempt ${attempt}/${MAX_RETRIES}); retrying in ${RETRY_DELAY_MS / 1000}s...`);
+            console.log(`  DUST balance: ${dustBalance.toLocaleString()} (attempt ${attempt}/${MAX_RETRIES}); retrying in ${RETRY_DELAY_MS / 1000}s...`);
           }
           await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
         } else {
-          console.log(`  ❌ Not enough DUST after ${MAX_RETRIES} retries (current: ${dustBalance.toLocaleString()})`);
+          console.log(`  Not enough DUST after ${MAX_RETRIES} retries (current: ${dustBalance.toLocaleString()})`);
           await walletCtx.wallet.stop();
           process.exit(1);
         }
@@ -358,7 +358,7 @@ async function main() {
   if (!deployed) throw new Error('Deployment failed after all retries');
 
   const contractAddress = deployed.deployTxData.public.contractAddress;
-  console.log('  ✅ Contract deployed successfully!\n');
+  console.log('  Contract deployed successfully!\n');
   console.log(`  Contract Address: ${contractAddress}\n`);
 
   recordDeployment(network, contractAddress, address.toString());

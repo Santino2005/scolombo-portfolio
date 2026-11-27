@@ -29,7 +29,7 @@ function MyPostCard({ post, busyId, markSold, remove }: Props) {
   return (
       <div
           className={card}
-          onClick={() => navigate(`/posts/${post.id}`)}   // ✅ click card -> detail
+          onClick={() => navigate(`/posts/${post.id}`)}   // click card -> detail
           role="button"
           tabIndex={0}
           onKeyDown={(e) => {
@@ -38,7 +38,7 @@ function MyPostCard({ post, busyId, markSold, remove }: Props) {
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex gap-4">
-            {/* ✅ Imagen que entra completa */}
+            {/* Imagen que entra completa */}
             {imgSrc ? (
                 <div className="h-24 w-24 rounded-xl border bg-white flex items-center justify-center p-2">
                   <img

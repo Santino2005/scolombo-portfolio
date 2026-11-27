@@ -6,15 +6,15 @@ Vinchi es un protocolo de **Factoring Privado de Rendimiento Futuro (Advance Yie
 
 ```mermaid
 graph TD
-    User["👤 Usuario / Cliente Web (Next.js)"]
-    Lace["🔑 Lace Extension (Preview Network)"]
-    SDK["📦 @vinchi/sdk & @vinchi/wallet-core"]
-    IndexedDB["💾 IndexedDB Local Note Storage"]
-    Backend["⚙️ Vinchi Core API (Express)"]
-    Keeper["🤖 Vinchi Keeper Service"]
-    Worker["⚙️ Midnight Off-Chain Worker"]
-    CompactContracts["📜 Compact Smart Contracts (Vault, Registry, Batch, PrivateTransfer, Domain)"]
-    AaveSim["📈 Aave v3 Yield Simulator"]
+    User["Usuario / Cliente Web (Next.js)"]
+    Lace["Lace Extension (Preview Network)"]
+    SDK["@vinchi/sdk & @vinchi/wallet-core"]
+    IndexedDB["IndexedDB Local Note Storage"]
+    Backend["Vinchi Core API (Express)"]
+    Keeper["Vinchi Keeper Service"]
+    Worker["Midnight Off-Chain Worker"]
+    CompactContracts["Compact Smart Contracts (Vault, Registry, Batch, PrivateTransfer, Domain)"]
+    AaveSim["Aave v3 Yield Simulator"]
 
     User -->|Conecta Wallet / Selecciona WalletAdapter| Lace
     User -->|1. Build Unsigned Tx| SDK

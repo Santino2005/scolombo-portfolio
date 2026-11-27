@@ -1,10 +1,10 @@
-# 📧 Sirius Challenge – Email Service
+# Sirius Challenge – Email Service
 
 > Servicio backend de envío de correos con autenticación Auth0, contenedorizado con Docker y soportado por SendGrid y SparkPost.
 
 ---
 
-## 🧩 Descripción General
+## Descripción General
 
 **SiriusChallenge** es una API REST construida con **Spring Boot** que permite:
 - Autenticación y autorización mediante **Auth0 (JWT)**
@@ -16,11 +16,11 @@ Este proyecto implementa principios de arquitectura limpia, seguridad basada en 
 
 ---
 
-## 🔐 Autenticación con Auth0
+## Autenticación con Auth0
 
 La autenticación se gestiona con **Auth0** mediante una **Regular Web Application**, permitiendo manejar usuarios finales, roles y claims personalizados.
 
-### 🔑 Características principales
+### Características principales
 - Validación de JWT en backend mediante `Spring Security`
 - Roles: `user`, `admin`
 - Claims personalizados:
@@ -28,7 +28,7 @@ La autenticación se gestiona con **Auth0** mediante una **Regular Web Applicati
     - `https://backendchallenge/email`
 - Asignación automática del rol `user` tras el registro
 
-### 🖼️ Evidencias visuales
+### Evidencias visuales
 
 **Expiración del token**
 ![img.png](img/img.png)
@@ -47,7 +47,7 @@ La autenticación se gestiona con **Auth0** mediante una **Regular Web Applicati
 
 ---
 
-## ⚙️ Ejecución con Docker Compose
+## Ejecución con Docker Compose
 
 El entorno se levanta completo con un solo comando:
 

@@ -211,7 +211,7 @@ class BookServiceTest {
 
         whenever(bookRepository.searchBook(eq(""), isNull<List<String>>(), any<Pageable>()))
             .thenAnswer { invocation ->
-                val pageable = invocation.getArgument<PageRequest>(2) // ✅ índice corregido
+                val pageable = invocation.getArgument<PageRequest>(2) // índice corregido
                 when (pageable.pageNumber) {
                     0 -> firstPage
                     1 -> secondPage

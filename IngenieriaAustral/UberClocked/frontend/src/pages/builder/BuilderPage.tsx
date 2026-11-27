@@ -462,7 +462,7 @@ export default function BuilderPage() {
                                 <CheckCircle2 className="w-8 h-8 text-white" />
                             </div>
                             <DialogTitle className="text-2xl font-black text-white">
-                                {isEditMode ? "PC Build Updated! 🎉" : "Custom PC Added to Cart! 🚀"}
+                                {isEditMode ? "PC Build Updated!" : "Custom PC Added to Cart!"}
                             </DialogTitle>
                             <DialogDescription className="text-zinc-400 text-xs sm:text-sm">
                                 {isEditMode

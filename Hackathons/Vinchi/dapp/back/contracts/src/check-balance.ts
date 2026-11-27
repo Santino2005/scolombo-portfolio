@@ -38,12 +38,12 @@ async function main() {
     }
 
     console.log('  Syncing with network...');
-    console.log('  ℹ  This may take several minutes depending on network size.');
+    console.log('  This may take several minutes depending on network size.');
     console.log('     RPC disconnection messages during sync are normal and can be safely ignored.\n');
     const syncStart = Date.now();
     const syncInterval = setInterval(() => {
       const elapsed = Math.round((Date.now() - syncStart) / 1000);
-      process.stdout.write(`\r  ⏳ Still syncing... (${elapsed}s elapsed)   `);
+      process.stdout.write(`\r  Still syncing... (${elapsed}s elapsed)   `);
     }, 5000);
     const state = await walletCtx.wallet.waitForSyncedState();
     clearInterval(syncInterval);
@@ -63,23 +63,23 @@ async function main() {
 
     if (tNightBalance === 0n) {
       if (network === 'undeployed') {
-        console.log('  ⚠ Wallet has no tNight. Make sure the local devnet is running');
+        console.log('  Wallet has no tNight. Make sure the local devnet is running');
         console.log('     (npm run setup) — the genesis seed is pre-funded by the dev preset.\n');
       } else if (networkConfig.faucet) {
-        console.log(`  ⚠ Wallet has no tNight. Fund it from the faucet:`);
+        console.log(`  Wallet has no tNight. Fund it from the faucet:`);
         console.log(`     ${networkConfig.faucet}`);
         console.log(`     Wallet address: ${address}\n`);
       } else {
-        console.log('  ⚠ Wallet has no tNight.\n');
+        console.log('  Wallet has no tNight.\n');
       }
     } else {
-      console.log('  ✅ Wallet is funded and ready!\n');
+      console.log('  Wallet is funded and ready!\n');
     }
 
     await persistWalletState(network, walletCtx);
     await walletCtx.wallet.stop();
   } catch (error) {
-    console.error('\n❌ Error:', error instanceof Error ? error.message : error);
+    console.error('\nError:', error instanceof Error ? error.message : error);
     process.exit(1);
   }
 }

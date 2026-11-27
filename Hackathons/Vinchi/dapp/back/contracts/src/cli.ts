@@ -43,7 +43,7 @@ const contractPath = path.join(zkConfigPath, 'contract', 'index.js');
 
 // Check if contract is compiled
 if (!fs.existsSync(contractPath)) {
-  console.error('\n❌ Contract not compiled! Run: npm run compile\n');
+  console.error('\nContract not compiled! Run: npm run compile\n');
   process.exit(1);
 }
 
@@ -126,12 +126,12 @@ async function main() {
     }
 
     console.log('  Syncing with network...');
-    console.log('  ℹ  This may take several minutes depending on network size.');
+    console.log('  This may take several minutes depending on network size.');
     console.log('     RPC disconnection messages during sync are normal and can be safely ignored.\n');
     const syncStart = Date.now();
     const syncInterval = setInterval(() => {
       const elapsed = Math.round((Date.now() - syncStart) / 1000);
-      process.stdout.write(`\r  ⏳ Still syncing... (${elapsed}s elapsed)   `);
+      process.stdout.write(`\r  Still syncing... (${elapsed}s elapsed)   `);
     }, 5000);
     const state = await walletCtx.wallet.waitForSyncedState();
     clearInterval(syncInterval);
@@ -148,7 +148,7 @@ async function main() {
     // mode is a confusing "Insufficient Funds" deep inside the tx builder.
     if (balance === 0n && network !== 'undeployed' && networkConfig.faucet) {
       const address = walletCtx.unshieldedKeystore.getBech32Address();
-      console.log('  ⚠ Wallet has no tNight. Fund it from the faucet to send transactions:');
+      console.log('  Wallet has no tNight. Fund it from the faucet to send transactions:');
       console.log(`     ${networkConfig.faucet}`);
       console.log(`     Wallet address: ${address}\n`);
     }
@@ -164,7 +164,7 @@ async function main() {
       initialPrivateState: {},
     });
 
-    console.log('  ✅ Connected!\n');
+    console.log('  Connected!\n');
 
     // Interactive CLI loop
     let running = true;
@@ -183,11 +183,11 @@ async function main() {
           console.log('\n  Submitting transaction (this may take 30-60 seconds)...');
           try {
             const tx = await deployed.callTx.storeMessage(message);
-            console.log(`\n  ✅ Message stored: "${message}"`);
+            console.log(`\n  Message stored: "${message}"`);
             console.log(`  Transaction ID: ${tx.public.txId}`);
             console.log(`  Block height: ${tx.public.blockHeight}\n`);
           } catch (error) {
-            console.error('\n  ❌ Failed:', error instanceof Error ? error.message : error);
+            console.error('\n  Failed:', error instanceof Error ? error.message : error);
           }
           break;
         }
@@ -199,12 +199,12 @@ async function main() {
             if (contractState) {
               const ledgerState = HelloWorld.ledger(contractState.data);
               const message = Buffer.from(ledgerState.message).toString();
-              console.log(`\n  📋 Current message: "${message}"\n`);
+              console.log(`\n  Current message: "${message}"\n`);
             } else {
-              console.log('\n  📋 No message found (contract state empty)\n');
+              console.log('\n  No message found (contract state empty)\n');
             }
           } catch (error) {
-            console.error('\n  ❌ Failed:', error instanceof Error ? error.message : error);
+            console.error('\n  Failed:', error instanceof Error ? error.message : error);
           }
           break;
         }
@@ -221,18 +221,18 @@ async function main() {
 
         case '4':
           running = false;
-          console.log('\n  👋 Goodbye!\n');
+          console.log('\n  Goodbye!\n');
           break;
 
         default:
-          console.log('\n  ❌ Invalid choice. Please enter 1-4.\n');
+          console.log('\n  Invalid choice. Please enter 1-4.\n');
       }
     }
 
     await persistWalletState(network, walletCtx);
     await walletCtx.wallet.stop();
   } catch (error) {
-    console.error('\n❌ Error:', error instanceof Error ? error.message : error);
+    console.error('\nError:', error instanceof Error ? error.message : error);
   } finally {
     rl.close();
   }

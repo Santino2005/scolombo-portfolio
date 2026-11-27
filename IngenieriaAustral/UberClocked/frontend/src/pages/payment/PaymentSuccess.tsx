@@ -24,7 +24,7 @@ export default function PaymentSuccess() {
 
         sessionStorage.removeItem("buyInterestedInfo");
 
-        // 🔥 redirigir a home
+        // redirigir a home
         navigate("/", { replace: true });
 
       } catch (e) {
@@ -36,7 +36,7 @@ export default function PaymentSuccess() {
 
   return (
       <div className="p-6">
-        <h1 className="text-2xl font-bold">Payment successful ✅</h1>
+        <h1 className="text-2xl font-bold">Payment successful</h1>
         <p className="mt-2 opacity-70">Redirecting...</p>
       </div>
   );

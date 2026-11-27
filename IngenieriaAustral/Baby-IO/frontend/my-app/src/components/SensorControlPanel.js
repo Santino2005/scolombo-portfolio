@@ -46,17 +46,6 @@ const SensorControlPanel = ({ sensorTypes }) => {
         }
     };
 
-    const getSensorIcon = (type) => {
-        switch(type) {
-            case 'TEMPERATURE': return '🌡️';
-            case 'HUMIDITY': return '💧';
-            case 'MOTION': return '👀';
-            case 'SOUND': return '🔊';
-            case 'LIGHT': return '💡';
-            default: return '📱';
-        }
-    };
-
     return (
         <div className="sensor-control-panel">
             <div className="sensor-selector">
@@ -68,7 +57,7 @@ const SensorControlPanel = ({ sensorTypes }) => {
                     <option value="">Select a sensor</option>
                     {sensorTypes?.map(type => (
                         <option key={type} value={type}>
-                            {getSensorIcon(type)} {type}
+                            {type}
                         </option>
                     ))}
                 </select>
@@ -77,7 +66,6 @@ const SensorControlPanel = ({ sensorTypes }) => {
             {selectedSensor && (
                 <div className="sensor-status-card">
                     <div className="sensor-header">
-                        <span className="sensor-icon">{getSensorIcon(selectedSensor)}</span>
                         <h3>{selectedSensor}</h3>
                     </div>
 
@@ -87,10 +75,10 @@ const SensorControlPanel = ({ sensorTypes }) => {
                         <>
                             <div className="status-info">
                                 <div className={`status-indicator ${sensorStatus?.connected ? 'connected' : 'disconnected'}`}>
-                                    {sensorStatus?.connected ? '🟢 Connected' : '🔴 Disconnected'}
+                                    {sensorStatus?.connected ? 'Connected' : 'Disconnected'}
                                 </div>
                                 <div className={`status-indicator ${sensorStatus?.enabled ? 'enabled' : 'disabled'}`}>
-                                    {sensorStatus?.enabled ? '✅ Enabled' : '❌ Disabled'}
+                                    {sensorStatus?.enabled ? 'Enabled' : 'Disabled'}
                                 </div>
                             </div>
 

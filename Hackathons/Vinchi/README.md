@@ -1,15 +1,15 @@
 # Vinchi – Pagos privados con rendimiento adelantado sobre Midnight
 
 > **Midnight Hackathon 2026 · MVP**
-> 🇪🇸 [Español](#-español) | 🇬🇧 [English](#-english)
+> [Español](#español) | [English](#english)
 
 [![Demo de Vinchi](./media/vinchi-paid.webp)](./media/vinchi-demo.mp4)
 
-▶️ [Ver el video de la demo](./media/vinchi-demo.mp4) (40 s, simulación)
+[Ver el video de la demo](./media/vinchi-demo.mp4) (40 s, simulación)
 
 ---
 
-## 🇪🇸 Español
+## Español
 
 ### Qué es
 Vinchi es un protocolo de **factoring privado de rendimiento futuro** sobre **Midnight Network**. Depositás USDC a un plazo y recibís **en el momento** lUSDv por el capital más el rendimiento adelantado (`monto × APR × días / 365`, con APR de 12 %). Con ese saldo pagás en comercios `.midnight` de forma privada; cuando el lote vence, un keeper lo convierte en mUSDv, que sigue rindiendo con un índice global, y después lo retirás.
@@ -47,7 +47,7 @@ Midnight Compact (contratos ZK), TypeScript, React, Vite, Lace (dApp connector),
 
 ---
 
-## 🇬🇧 English
+## English
 
 ### What it is
 Vinchi is a **private future-yield factoring** protocol on **Midnight Network**. You deposit USDC for a term and get lUSDv **right away** for the principal plus the advanced yield (`amount × APR × days / 365`, 12% APR). You pay `.midnight` merchants privately with it; when the lot matures a keeper turns it into mUSDv, which keeps earning through a global index, and then you withdraw.

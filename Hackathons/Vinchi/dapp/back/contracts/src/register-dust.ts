@@ -55,13 +55,13 @@ const { network, config: networkConfig } = resolveNetwork();
 const rawMnemonic = process.env.MIDNIGHT_WALLET_MNEMONIC;
 if (!rawMnemonic) {
   console.error(
-    '\n❌ Set MIDNIGHT_WALLET_MNEMONIC to the 24-word recovery phrase of the wallet to register ' +
+    '\nSet MIDNIGHT_WALLET_MNEMONIC to the 24-word recovery phrase of the wallet to register ' +
       '(e.g. exported from Lace: wallet settings > reveal recovery phrase).\n',
   );
   process.exit(1);
 }
 if (!isValidMnemonic(rawMnemonic)) {
-  console.error('\n❌ MIDNIGHT_WALLET_MNEMONIC is not a valid BIP-39 recovery phrase (check the words and count).\n');
+  console.error('\nMIDNIGHT_WALLET_MNEMONIC is not a valid BIP-39 recovery phrase (check the words and count).\n');
   process.exit(1);
 }
 const mnemonic = normalizeMnemonic(rawMnemonic);
@@ -85,7 +85,7 @@ async function main() {
   console.log(`  NIGHT balance:  ${balance.toLocaleString()}\n`);
 
   if (balance === 0n) {
-    console.error('❌ This wallet has 0 NIGHT — fund it first (local network faucet / airdrop), then retry.\n');
+    console.error('This wallet has 0 NIGHT — fund it first (local network faucet / airdrop), then retry.\n');
     await walletCtx.wallet.stop();
     process.exit(1);
   }
@@ -150,7 +150,7 @@ async function main() {
 
   const finalState = await walletCtx.wallet.waitForSyncedState();
   console.log(
-    `\n✅ DUST ready. Balance: ${finalState.dust.balance(new Date()).toLocaleString()}, ` +
+    `\nDUST ready. Balance: ${finalState.dust.balance(new Date()).toLocaleString()}, ` +
       `spendable coins: ${finalState.dust.availableCoins?.length ?? 0}\n`,
   );
 
@@ -159,6 +159,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error('\n❌ Error:', err instanceof Error ? err.message : err);
+  console.error('\nError:', err instanceof Error ? err.message : err);
   process.exit(1);
 });

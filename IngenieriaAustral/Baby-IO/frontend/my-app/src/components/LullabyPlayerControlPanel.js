@@ -91,7 +91,6 @@ const LullabyPlayerControlPanel = () => {
         <div className="lullaby-player-panel">
             <div className="player-status-card">
                 <div className="player-header">
-                    <span className="player-icon">🎵</span>
                     <h3>Lullaby Player</h3>
                 </div>
 
@@ -101,13 +100,13 @@ const LullabyPlayerControlPanel = () => {
                     <>
                         <div className="status-info">
                             <div className={`status-indicator ${playerStatus?.connected ? 'connected' : 'disconnected'}`}>
-                                {playerStatus?.connected ? '🟢 Connected' : '🔴 Disconnected'}
+                                {playerStatus?.connected ? 'Connected' : 'Disconnected'}
                             </div>
                             <div className={`status-indicator ${playerStatus?.enabled ? 'enabled' : 'disabled'}`}>
-                                {playerStatus?.enabled ? '✅ Enabled' : '❌ Disabled'}
+                                {playerStatus?.enabled ? 'Enabled' : 'Disabled'}
                             </div>
                             <div className={`status-indicator ${playerStatus?.playing ? 'playing' : 'stopped'}`}>
-                                {playerStatus?.playing ? '▶️ Playing' : '⏹️ Stopped'}
+                                {playerStatus?.playing ? 'Playing' : 'Stopped'}
                             </div>
                         </div>
 
@@ -159,7 +158,7 @@ const LullabyPlayerControlPanel = () => {
                                 value={lullaby.name}
                                 disabled={!lullaby.available}
                             >
-                                🎶 {lullaby.name} ({Math.floor(lullaby.durationSeconds / 60)}min)
+                                {lullaby.name} ({Math.floor(lullaby.durationSeconds / 60)}min)
                                 {!lullaby.available && ' (Unavailable)'}
                             </option>
                         ))}
@@ -172,14 +171,14 @@ const LullabyPlayerControlPanel = () => {
                         disabled={loading || !playerStatus?.enabled || !selectedLullaby || playerStatus?.playing}
                         className="action-btn play-btn"
                     >
-                        ▶️ Play
+                        Play
                     </button>
                     <button
                         onClick={handleStopLullaby}
                         disabled={loading || !playerStatus?.playing}
                         className="action-btn stop-btn"
                     >
-                        ⏹️ Stop
+                        Stop
                     </button>
                 </div>
             </div>
@@ -195,15 +194,14 @@ const LullabyPlayerControlPanel = () => {
                             onClick={() => setSelectedLullaby(lullaby)}
                         >
                             <div className="lullaby-info">
-                                <span className="lullaby-icon">🎶</span>
                                 <div>
                                     <h4>{lullaby.name}</h4>
                                     <p className="lullaby-description">{lullaby.description}</p>
                                     <p className="lullaby-meta">
-                                        ⏱️ {Math.floor(lullaby.durationSeconds / 60)}:
+                                        {Math.floor(lullaby.durationSeconds / 60)}:
                                         {(lullaby.durationSeconds % 60).toString().padStart(2, '0')}
                                         {lullaby.recommendedFor && (
-                                            <span> | 👶 {lullaby.recommendedFor}</span>
+                                            <span> | {lullaby.recommendedFor}</span>
                                         )}
                                     </p>
                                 </div>

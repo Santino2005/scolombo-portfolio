@@ -120,7 +120,7 @@ async function main() {
   const zkConfigPath = path.resolve(__dirname, '..', 'contracts', 'managed', contractName);
   const contractPath = path.join(zkConfigPath, 'contract', 'index.js');
   if (!fs.existsSync(contractPath)) {
-    console.error(`\n❌ ${contractName} not compiled. Run: npm run compile -- contracts/${contractName}.compact contracts/managed/${contractName}\n`);
+    console.error(`\n${contractName} not compiled. Run: npm run compile -- contracts/${contractName}.compact contracts/managed/${contractName}\n`);
     process.exit(1);
   }
   const mod = await import(pathToFileURL(contractPath).href);
@@ -150,7 +150,7 @@ async function main() {
   console.log(`  Balance: ${balance.toLocaleString()} tNight\n`);
 
   if (network === 'undeployed' && balance === 0n) {
-    console.error('❌ Genesis-seed wallet has zero NIGHT. Is the local devnet up? (docker compose ps)\n');
+    console.error('Genesis-seed wallet has zero NIGHT. Is the local devnet up? (docker compose ps)\n');
     await walletCtx.wallet.stop();
     process.exit(1);
   }
@@ -183,7 +183,7 @@ async function main() {
 
   console.log('  Checking proof server...');
   if (!(await waitForProofServer(networkConfig.proofServer))) {
-    console.error('\n❌ Proof server not responding. Run: docker compose up -d\n');
+    console.error('\nProof server not responding. Run: docker compose up -d\n');
     await walletCtx.wallet.stop();
     process.exit(1);
   }
@@ -256,7 +256,7 @@ async function main() {
   await walletCtx.wallet.stop();
 
   const contractAddress = deployed.deployTxData.public.contractAddress;
-  console.log(`\n✅ ${contractName} deployed on ${network}\n`);
+  console.log(`\n${contractName} deployed on ${network}\n`);
   console.log(`   ${contractAddress}\n`);
 }
 

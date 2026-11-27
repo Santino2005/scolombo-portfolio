@@ -38,7 +38,7 @@ docker compose down -v
 
 That removes all containers, networks, and volumes. The next `npm run setup` starts from a clean slate.
 
-## ⚠️ LOCAL DEVNET ONLY
+## LOCAL DEVNET ONLY
 
 The deploy script uses a well-known genesis seed (`0000…0001`) so the
 pre-minted NIGHT in the `dev` chain preset is immediately available. **Do

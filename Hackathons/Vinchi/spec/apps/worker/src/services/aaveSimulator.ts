@@ -18,13 +18,13 @@ export class AaveSimulator {
     newYieldIndex: bigint;
     txHash: string;
   }> {
-    console.log(`[AaveSimulator] 🌉 Processing BridgeDeposit event for depositId ${depositId} (${amount} USDC)...`);
+    console.log(`[AaveSimulator] Processing BridgeDeposit event for depositId ${depositId} (${amount} USDC)...`);
     
     // Simulate Aave v3 yield accrual (increase index by +0.0001 RAY)
     const yieldAccrued = 100000000000000n;
     this.currentAaveYieldIndex += yieldAccrued;
 
-    console.log(`[AaveSimulator] 📈 Simulated Aave v3 yield index incremented to ${(Number(this.currentAaveYieldIndex) / 1e27).toFixed(6)} RAY`);
+    console.log(`[AaveSimulator] Simulated Aave v3 yield index incremented to ${(Number(this.currentAaveYieldIndex) / 1e27).toFixed(6)} RAY`);
 
     const txHash = '0x' + Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
 

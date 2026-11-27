@@ -503,7 +503,7 @@ export default function Home() {
               : 'bg-emerald-950/90 text-emerald-300 border-emerald-500/40'
           }`}
         >
-          <span className="font-bold text-lg">{toast.type === 'success' ? '✓' : toast.type === 'error' ? '✕' : 'ℹ'}</span>
+          <span className="font-bold text-lg">{toast.type === 'success' ? '✓' : toast.type === 'error' ? '✕' : ''}</span>
           <span className="text-sm font-medium">{toast.message}</span>
         </div>
       )}
@@ -538,7 +538,7 @@ export default function Home() {
             onClick={() => setShowFaucetModal(true)}
             className="bg-[#121e10] hover:bg-[#1b2f18] text-[#71e058] text-xs font-semibold px-3.5 py-2.5 rounded-xl border border-[#71e058]/30 transition shadow-sm flex items-center gap-1.5"
           >
-            <span>🚰</span> Faucet USDC (Mint)
+            Faucet USDC (Mint)
           </button>
 
           {/* TOP RIGHT WALLET CONNECTOR (Lace Compatible) */}
@@ -576,7 +576,7 @@ export default function Home() {
                   : 'text-emerald-200/70 hover:bg-[#121e10] hover:text-white'
               }`}
             >
-              <span>📊 Dashboard Principal</span>
+              <span>Dashboard Principal</span>
             </button>
 
             <button
@@ -587,7 +587,7 @@ export default function Home() {
                   : 'text-emerald-200/70 hover:bg-[#121e10] hover:text-white'
               }`}
             >
-              <span>📥 Depositar & Yield</span>
+              <span>Depositar & Yield</span>
             </button>
 
             <button
@@ -598,7 +598,7 @@ export default function Home() {
                   : 'text-emerald-200/70 hover:bg-[#121e10] hover:text-white'
               }`}
             >
-              <span>💸 Pago Privado (Send)</span>
+              <span>Pago Privado (Send)</span>
             </button>
 
             <button
@@ -609,7 +609,7 @@ export default function Home() {
                   : 'text-emerald-200/70 hover:bg-[#121e10] hover:text-white'
               }`}
             >
-              <span>📈 Yield Engine & mUSDv</span>
+              <span>Yield Engine & mUSDv</span>
             </button>
 
             <button
@@ -620,7 +620,7 @@ export default function Home() {
                   : 'text-emerald-200/70 hover:bg-[#121e10] hover:text-white'
               }`}
             >
-              <span>📦 Lotes (Batches)</span>
+              <span>Lotes (Batches)</span>
             </button>
 
             <button
@@ -631,7 +631,7 @@ export default function Home() {
                   : 'text-emerald-200/70 hover:bg-[#121e10] hover:text-white'
               }`}
             >
-              <span>🌐 Dominios .midnight</span>
+              <span>Dominios .midnight</span>
             </button>
 
             <button
@@ -642,7 +642,7 @@ export default function Home() {
                   : 'text-emerald-200/70 hover:bg-[#121e10] hover:text-white'
               }`}
             >
-              <span>📜 Historial ZK</span>
+              <span>Historial ZK</span>
             </button>
           </div>
 
@@ -714,7 +714,7 @@ export default function Home() {
                       ${fmt(depositedUsdc)}
                     </div>
                     <span className="text-xs text-emerald-400/80 mt-1 inline-flex items-center gap-1">
-                      <span>🔒</span> Bloqueado en Vault
+                      Bloqueado en Vault
                     </span>
                   </div>
 
@@ -727,7 +727,7 @@ export default function Home() {
                       +${fmt(extraYield)}
                     </div>
                     <span className="text-xs text-[#71e058]/90 mt-1 inline-flex items-center gap-1">
-                      <span>⚡</span> Rendimiento adelantado
+                      Rendimiento adelantado
                     </span>
                   </div>
                 </div>
@@ -776,7 +776,7 @@ export default function Home() {
                     onClick={() => setShowDepositModal(true)}
                     className="flex-1 md:flex-none bg-[#1e4716] hover:bg-[#26591c] text-[#71e058] border border-[#71e058]/40 font-extrabold text-sm px-6 py-3.5 rounded-2xl shadow-lg glow-primary transition flex items-center justify-center gap-2"
                   >
-                    <span>📥</span> Deposit USDC
+                    Deposit USDC
                   </button>
 
                   {/* BOTON "Send USDv" */}
@@ -784,7 +784,7 @@ export default function Home() {
                     onClick={() => setShowSendModal(true)}
                     className="flex-1 md:flex-none bg-[#71e058] hover:bg-[#86e670] text-[#0b120a] font-extrabold text-sm px-6 py-3.5 rounded-2xl shadow-lg glow-lime transition flex items-center justify-center gap-2"
                   >
-                    <span>💸</span> Send USDv
+                    Send USDv
                   </button>
                 </div>
               </div>
@@ -829,7 +829,7 @@ export default function Home() {
                               onClick={() => handleMaterializeBatch(b.batchId)}
                               className="w-full mt-1 bg-[#1e4716] hover:bg-[#295e1e] text-[#71e058] text-xs font-semibold py-1.5 rounded-lg border border-[#71e058]/30 transition"
                             >
-                              ⚡ Simular Maduración (Lazy Materialize)
+                              Simular Maduración (Lazy Materialize)
                             </button>
                           )}
                         </div>
@@ -978,14 +978,14 @@ export default function Home() {
                       onClick={() => setRecipientInput('mn_addr_preview1allhn6pvwz0a45t2jc720d27ht5gwq45l944v3wzakv23cg5e3aqcvekz8')}
                       className="text-[11px] bg-[#121e10] hover:bg-[#1e4716] text-[#71e058] border border-[#71e058]/30 px-2.5 py-1 rounded-lg transition font-mono"
                     >
-                      🔑 Wallet 1 (mn_addr_preview1allh...)
+                      Wallet 1 (mn_addr_preview1allh...)
                     </button>
                     <button
                       type="button"
                       onClick={() => setRecipientInput('mn_addr_preview1lmh55fyx085yf0tejwlzd2uurlja55v3su7lrtxgf0cykhfc2nsqe7zfnv')}
                       className="text-[11px] bg-[#121e10] hover:bg-[#1e4716] text-[#71e058] border border-[#71e058]/30 px-2.5 py-1 rounded-lg transition font-mono"
                     >
-                      🔑 Wallet 2 (mn_addr_preview1lmh5...)
+                      Wallet 2 (mn_addr_preview1lmh5...)
                     </button>
                   </div>
                 </div>
@@ -1087,7 +1087,7 @@ export default function Home() {
                       onClick={handleMaterializeAll}
                       className="w-full bg-[#71e058] hover:bg-[#86e670] text-[#0b120a] font-extrabold text-sm py-2.5 rounded-xl shadow-lg glow-lime transition"
                     >
-                      ⚡ Madurar Lotes lUSDv → mUSDv
+                      Madurar Lotes lUSDv → mUSDv
                     </button>
                   </div>
 
@@ -1145,7 +1145,7 @@ export default function Home() {
                         onClick={() => handleMaterializeBatch(b.batchId)}
                         className="bg-[#1e4716] hover:bg-[#285d1e] text-[#71e058] border border-[#71e058]/40 font-bold text-xs px-4 py-2 rounded-xl transition"
                       >
-                        ⚡ Madurar Lote
+                        Madurar Lote
                       </button>
                     </div>
                   </div>
@@ -1241,7 +1241,6 @@ export default function Home() {
                   <span className="font-bold text-white block">Lace Wallet (Midnight Preview)</span>
                   <span className="text-xs text-[#71e058]">Extensión oficial de Midnight</span>
                 </div>
-                <span className="text-xl">✨</span>
               </button>
 
               {/* ETERNL WALLET */}
@@ -1253,7 +1252,6 @@ export default function Home() {
                   <span className="font-bold text-white block">Eternl Wallet</span>
                   <span className="text-xs text-emerald-300/60">Soporte Cardano / Midnight</span>
                 </div>
-                <span className="text-xl">🔑</span>
               </button>
 
               {/* MIDNIGHT GENERIC EXTENSION */}
@@ -1265,7 +1263,6 @@ export default function Home() {
                   <span className="font-bold text-white block">Midnight Browser Extension</span>
                   <span className="text-xs text-emerald-300/60">Proveedor inyectado CIP-30</span>
                 </div>
-                <span className="text-xl">🌐</span>
               </button>
             </div>
           </div>
@@ -1372,7 +1369,7 @@ export default function Home() {
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
           <div className="glass-panel max-w-md w-full p-6 rounded-3xl border border-[#71e058]/30 space-y-6 shadow-2xl">
             <div className="flex justify-between items-center">
-              <h3 className="font-extrabold text-lg text-white">🚰 Faucet de Stablecoins (Mint)</h3>
+              <h3 className="font-extrabold text-lg text-white">Faucet de Stablecoins (Mint)</h3>
               <button onClick={() => setShowFaucetModal(false)} className="text-emerald-400 hover:text-white font-bold">
                 ✕
               </button>

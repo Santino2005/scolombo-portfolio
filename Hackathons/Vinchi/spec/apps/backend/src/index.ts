@@ -294,8 +294,8 @@ app.post('/redeem', async (req, res) => {
 
 app.listen(PORT, () => {
   console.log('================================================');
-  console.log(`🚀 Vinchi Core API Server running on port ${PORT}`);
-  console.log(`🔗 Midnight Node: ${NODE_URL}`);
-  console.log(`⚡ Proof Server: ${PROOF_SERVER_URL}`);
+  console.log(`Vinchi Core API Server running on port ${PORT}`);
+  console.log(`Midnight Node: ${NODE_URL}`);
+  console.log(`Proof Server: ${PROOF_SERVER_URL}`);
   console.log('================================================');
 });

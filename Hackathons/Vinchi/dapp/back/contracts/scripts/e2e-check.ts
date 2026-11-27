@@ -35,7 +35,7 @@ const SEED = WALLET.seed;
 }
 
 function fail(msg: string): never {
-  console.error(`❌ e2e-check failed: ${msg}`);
+  console.error(`e2e-check failed: ${msg}`);
   process.exit(1);
 }
 
@@ -121,7 +121,7 @@ async function main() {
     fail(`queryContractState returned null for ${deployment.address}`);
   }
 
-  console.log(`✅ e2e-check passed`);
+  console.log(`e2e-check passed`);
   console.log(`   contractAddress: ${deployment.address}`);
   console.log(`   network:         ${network}`);
 

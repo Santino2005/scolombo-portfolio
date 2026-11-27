@@ -22,7 +22,7 @@ import org.springframework.stereotype.Service;
 @Transactional
 public class CartService {
 
-  // ✅ Cargo fijo SIEMPRE al total final (no al item)
+  // Cargo fijo SIEMPRE al total final (no al item)
   public static final double CHECKOUT_FEE = 50.0;
 
   private final CartRepository cartRepository;
@@ -63,7 +63,7 @@ public class CartService {
             });
   }
 
-  // ✅ Helpers (por si querés exponerlo desde controller/mapper)
+  // Helpers (por si querés exponerlo desde controller/mapper)
   public double subtotal(Cart cart) {
     if (cart == null || cart.getItems() == null) return 0.0;
     return cart.getItems().stream().mapToDouble(CartItem::getTotalPrice).sum();
@@ -103,7 +103,7 @@ public class CartService {
       item.setComponents(components);
       item.setQuantity(quantity);
       item.setCreatedAt(LocalDateTime.now());
-      // ✅ NO sumamos 50 acá. El 50 va al total final del carrito.
+      // NO sumamos 50 acá. El 50 va al total final del carrito.
       item.setTotalPrice(totalPrice * quantity);
       cart.getItems().add(item);
 

@@ -120,7 +120,7 @@ function PromotionForm({
     }, [initial]);
 
     function normalizeTargets(list: FormTarget[]): PromotionTargetBody[] {
-        // ✅ SOLO PRODUCT_SKU INCLUDE
+        // SOLO PRODUCT_SKU INCLUDE
         return list
             .map((t) => (t.sku ?? "").trim())
             .filter(Boolean)

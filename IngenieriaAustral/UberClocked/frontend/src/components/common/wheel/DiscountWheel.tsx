@@ -361,7 +361,7 @@ export default function DiscountWheel({
                             <Gift className="w-8 h-8 text-white" />
                         </div>
                         <DialogTitle className="text-2xl font-black tracking-tight text-white">
-                            Congratulations! 🎉
+                            Congratulations!
                         </DialogTitle>
                         <DialogDescription className="text-zinc-400 text-sm">
                             You just unlocked an exclusive daily discount!

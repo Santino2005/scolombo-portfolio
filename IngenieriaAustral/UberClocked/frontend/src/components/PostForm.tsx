@@ -134,17 +134,17 @@ export default function PostForm({
       title: title.trim(),
       description: description.trim(),
       price: numericPrice,
-      category: categorySku, // ✅ backend espera "category"
+      category: categorySku, // backend espera "category"
     };
 
     try {
       const token = await getAccessTokenSilently();
 
       if (onSubmit) {
-        // ✅ modo edit usa onSubmit (PATCH)
+        // modo edit usa onSubmit (PATCH)
         await onSubmit(values, imageFile);
       } else {
-        // ✅ modo create por defecto
+        // modo create por defecto
         await createPost(token, values, imageFile);
         alert("Post created!");
 

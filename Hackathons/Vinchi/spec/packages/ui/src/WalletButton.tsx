@@ -33,7 +33,7 @@ export function WalletButton({
             cursor: 'pointer'
           }}
         >
-          🔮 {shortened} ({network || 'Preview'})
+          {shortened} ({network || 'Preview'})
         </button>
       </div>
     );

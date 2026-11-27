@@ -30,7 +30,7 @@ export function NetworkBadge({ networkId }: NetworkBadgeProps) {
           backgroundColor: isPreview ? '#22C55E' : '#EF4444'
         }}
       />
-      Midnight {networkId.toUpperCase()} {isPreview ? '✓' : '(⚠️ Cambiar a Preview)'}
+      Midnight {networkId.toUpperCase()} {isPreview ? '✓' : '(Cambiar a Preview)'}
     </span>
   );
 }

@@ -25,7 +25,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const contractPath = path.resolve(__dirname, '..', 'contracts', 'managed', 'VinchiNotes', 'contract', 'index.js');
 
 if (!fs.existsSync(contractPath)) {
-  console.error('\n❌ VinchiNotes not compiled. Run: npm run compile:vinchi-notes\n');
+  console.error('\nVinchiNotes not compiled. Run: npm run compile:vinchi-notes\n');
   process.exit(1);
 }
 

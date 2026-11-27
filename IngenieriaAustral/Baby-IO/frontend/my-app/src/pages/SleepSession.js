@@ -377,7 +377,7 @@ const SleepSession = ({ currentBaby, activeSession, setActiveSession, setCurrent
                 </div>
                 <div className="connection-status">
                     <span className={`ws-status ${wsConnected ? 'connected' : 'disconnected'}`}>
-                        {wsConnected ? '🟢 Connected' : '🔴 Offline'}
+                        {wsConnected ? 'Connected' : 'Offline'}
                     </span>
                 </div>
             </div>
@@ -391,7 +391,7 @@ const SleepSession = ({ currentBaby, activeSession, setActiveSession, setCurrent
             {currentAlert && (
                 <div className={`current-alert ${getAlertSeverityClass(currentAlert.alertLevel)}`}>
                     <div className="alert-header">
-                        <h3>🚨 Alert: {currentAlert.alertLevel?.toUpperCase() || 'UNKNOWN'}</h3>
+                        <h3>Alert: {currentAlert.alertLevel?.toUpperCase() || 'UNKNOWN'}</h3>
                         <div className="alert-timestamp">
                             {formatTime(currentAlert.timestamp)}
                         </div>
@@ -440,14 +440,14 @@ const SleepSession = ({ currentBaby, activeSession, setActiveSession, setCurrent
                                     onClick={handlePauseSession}
                                     disabled={loading}
                                 >
-                                    ⏸️ Pause
+                                    Pause
                                 </button>
                                 <button
                                     className="session-btn stop-btn"
                                     onClick={handleStopSession}
                                     disabled={loading}
                                 >
-                                    ⏹️ Stop
+                                    Stop
                                 </button>
                             </>
                         )}
@@ -458,14 +458,14 @@ const SleepSession = ({ currentBaby, activeSession, setActiveSession, setCurrent
                                     onClick={handleResumeSession}
                                     disabled={loading}
                                 >
-                                    ▶️ Resume
+                                    Resume
                                 </button>
                                 <button
                                     className="session-btn stop-btn"
                                     onClick={handleStopSession}
                                     disabled={loading}
                                 >
-                                    ⏹️ Stop
+                                    Stop
                                 </button>
                             </>
                         )}
@@ -475,7 +475,7 @@ const SleepSession = ({ currentBaby, activeSession, setActiveSession, setCurrent
                                 onClick={handleAttendAlert}
                                 disabled={loading}
                             >
-                                🔔 Attend Alert
+                                Attend Alert
                             </button>
                         )}
                     </div>
