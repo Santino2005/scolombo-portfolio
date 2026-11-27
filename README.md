@@ -12,6 +12,15 @@ A collection of personal and academic projects showcasing experience in software
 
 **Sitio Web Personal:** [https://scolombo-portfolio3.vercel.app/](https://scolombo-portfolio3.vercel.app/)
 
+### Estructura del repositorio
+| Carpeta | Contenido |
+| --- | --- |
+| [`Hackathons/`](./Hackathons) | [AUREA](./Hackathons/AUREA) (HackAI 2026), [Vinchi](./Hackathons/Vinchi) (Midnight Hackathon) y [QuantumJam 2026](./Hackathons/QuantumJam), cada uno con video demo |
+| [`Challenges/`](./Challenges) | Challenges técnicos de búsquedas: [GenoPass PRO](./Challenges/GenoPass), [Besysoft](./Challenges/BesysoftChallenge) y [Sirius](./Challenges/SiriusChallenge) |
+| [`IngenieriaAustral/`](./IngenieriaAustral) | Proyectos de la carrera: UberClocked, Baby-IO, Algorithms, ajedrez, ta-te-ti inmutable y el [plan de estudios](./IngenieriaAustral/PlanDeEstudio.png) |
+| [`MobileApp/`](./MobileApp), [`Tome/`](./Tome) | ZeroDebt (APK) y Tome |
+| [`web/`](./web) | Este portfolio (Next.js) |
+
 ---
 
 ## Sobre Mí
@@ -39,7 +48,7 @@ Trabajo principalmente con TypeScript, JavaScript, Python, Java y Kotlin, desarr
 
 ### UberClocked – Armado de PCs de Alto Rendimiento y E-Commerce
 - **Demo:** [https://uberclocked.vercel.app](https://uberclocked.vercel.app)
-- **Ruta en Repositorio:** [./UberClocked](./UberClocked)
+- **Ruta en Repositorio:** [./IngenieriaAustral/UberClocked](./IngenieriaAustral/UberClocked)
 
 Plataforma integral de comercio electrónico y ensamblado interactivo de computadoras diseñada para entusiastas del hardware y gamers. Permite configurar PCs personalizadas con validación de compatibilidad de componentes en tiempo real, explorar un catálogo dinámico con filtros avanzados, participar de un marketplace comunitario y procesar pagos mediante Mercado Pago.
 
@@ -49,7 +58,7 @@ Plataforma integral de comercio electrónico y ensamblado interactivo de computa
 
 ### GenoPass PRO – Control de Accesos y Emisión de Credenciales QR
 - **Demo:** [https://genopasspro.vercel.app](https://genopasspro.vercel.app)
-- **Ruta en Repositorio:** [./genoPass](./genoPass)
+- **Ruta en Repositorio:** [./Challenges/GenoPass](./Challenges/GenoPass)
 
 Plataforma corporativa de gestión de accesos y emisión de credenciales digitales. Incluye un puesto de control para guardias con analíticas en tiempo real, captura de fotos en vivo mediante webcam, generación de gafetes digitales con códigos QR dinámicos, escáner web para registro rápido de egresos y exportación de auditorías a Excel (.xlsx) con Apache POI. Cuenta con cobertura automatizada de pruebas unitarias e integración (+80% con JaCoCo).
 
@@ -126,6 +135,12 @@ A collection of personal and academic projects showcasing experience in software
 
 **Personal Website:** [https://scolombo-portfolio3.vercel.app/](https://scolombo-portfolio3.vercel.app/)
 
+### Repository layout
+- [`Hackathons/`](./Hackathons): AUREA (HackAI 2026), Vinchi (Midnight Hackathon) and QuantumJam 2026, each with a demo video.
+- [`Challenges/`](./Challenges): hiring challenges, GenoPass PRO, Besysoft and Sirius.
+- [`IngenieriaAustral/`](./IngenieriaAustral): university projects, UberClocked, Baby-IO, Algorithms, chess, immutable tic-tac-toe and the study plan.
+- [`MobileApp/`](./MobileApp), [`Tome/`](./Tome), [`web/`](./web): ZeroDebt, Tome and this portfolio.
+
 ---
 
 ## About Me
@@ -153,7 +168,7 @@ I work primarily with TypeScript, JavaScript, Python, Java, and Kotlin, building
 
 ### UberClocked – High-Performance PC Building & Hardware E-Commerce
 - **Live Demo / Web:** [https://uberclocked.vercel.app](https://uberclocked.vercel.app)
-- **Repository Path:** [./UberClocked](./UberClocked)
+- **Repository Path:** [./IngenieriaAustral/UberClocked](./IngenieriaAustral/UberClocked)
 
 Full-featured e-commerce and interactive PC building platform designed for hardware enthusiasts and gamers. Allows users to build custom PCs with real-time component compatibility verification, explore a dynamic catalog with live filtering, participate in a community hardware marketplace, and complete purchases with Mercado Pago integration.
 
@@ -163,7 +178,7 @@ Full-featured e-commerce and interactive PC building platform designed for hardw
 
 ### GenoPass PRO – Smart Access & Visitor Management System
 - **Demo:** [https://genopasspro.vercel.app](https://genopasspro.vercel.app)
-- **Repository Path:** [./genoPass](./genoPass)
+- **Repository Path:** [./Challenges/GenoPass](./Challenges/GenoPass)
 
 Enterprise access management and digital badge issuance platform. Includes a Guard Command Center with real-time analytics, live webcam photo capture, dynamic QR badge issuance, webcam checkout scanning, and Excel audit export (.xlsx) with Apache POI. Tested with automated unit and integration coverage (>80% JaCoCo).
 

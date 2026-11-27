@@ -1,0 +1,473 @@
+import type { StaticImageData } from "next/image";
+import bravitoLogin from "@/assets/projects/bravito-login.webp";
+import timonTest from "@/assets/projects/mi-test.webp";
+import genopassLogin from "@/assets/projects/genopass-home.webp";
+import aureaPoster from "@/assets/projects/aurea-poster.webp";
+import aureaReview from "@/assets/projects/aurea-review.webp";
+import aureaStudent from "@/assets/projects/aurea-student.webp";
+import vinchiPaid from "@/assets/projects/vinchi-paid.webp";
+import vinchiPay from "@/assets/projects/vinchi-pay.webp";
+import qjCurve from "@/assets/projects/quantumjam-curva-energia.webp";
+import qjHardware from "@/assets/projects/quantumjam-ibm-marrakesh.webp";
+
+export type ProjectLink = {
+  label: string;
+  href: string;
+  kind: "demo" | "repo" | "download";
+};
+
+export type Project = {
+  slug: string;
+  year: string;
+  title: string;
+  subtitle: string;
+  area: string;
+  summary: string;
+  features: string[];
+  /** What Santino did, when the project was a team effort. */
+  role?: string;
+  stack: string[];
+  links: ProjectLink[];
+  /** Set when the source code can't be shared. */
+  privateNote?: string;
+  shots?: { src: StaticImageData; caption: string }[];
+  /** A recorded walkthrough served from `public/`. */
+  video?: { src: string; poster: StaticImageData; caption: string };
+  group: ProjectGroup;
+};
+
+export type ProjectGroup = "featured" | "hackathon" | "challenge" | "university" | "more";
+
+/** The sections of the list, in order; they mirror the folders of the portfolio repository. */
+export const GROUPS: { id: ProjectGroup; title: string; blurb?: string; compact: boolean }[] = [
+  { id: "featured", title: "Selected work", compact: false },
+  { id: "hackathon", title: "Hackathons", blurb: "Built in days, with a demo video for each.", compact: false },
+  { id: "challenge", title: "Technical challenges", blurb: "Hiring challenges, solved end to end.", compact: true },
+  { id: "university", title: "Universidad Austral", blurb: "Coursework and course projects from Computer Engineering.", compact: true },
+  { id: "more", title: "More projects", compact: true },
+];
+
+const REPO = "https://github.com/Santino2005/scolombo-portfolio/tree/main";
+
+export const projects: Project[] = [
+  {
+    slug: "bravito",
+    year: "2026",
+    title: "Bravito",
+    subtitle: "Vocational guidance platform for counselors and students",
+    area: "Education, full stack",
+    summary:
+      "Counselors run each student's vocational guidance process in Bravito: they schedule meetings, assign tasks, run sessions and share material, while students follow their own timeline. Built in Universidad Austral's Lab III for a real client, from product discovery to production.",
+    features: [
+      "Weekly agenda for the counselor, with tasks per meeting and a session mode that starts from each meeting.",
+      "Meeting preparation: agenda topics that carry into the session, and private notes that are never sent to the AI.",
+      "An AI chat where the counselor asks about a student's case and gathers career options.",
+      "Counselors share YouTube videos, files and links with a student, who finds them all in one place.",
+      "CV review against ATS rules and comparison with job offers.",
+      "University comparison with every data point as a filter, and starting points by province.",
+      "A multiple-intelligences self-assessment (Timón) that students take without creating an account.",
+    ],
+    role: "Full-stack developer and product owner: ran discovery interviews with the client, wrote ADRs, and built API and web features. About 180 commits.",
+    stack: ["Spring Boot", "Java", "PostgreSQL", "Flyway", "Firebase Auth", "Claude API", "OpenPDF", "Next.js", "React", "TanStack Query", "Tailwind", "Playwright"],
+    links: [
+      { label: "Open Bravito", href: "https://bravitoapp.vercel.app/login", kind: "demo" },
+      { label: "Take the Timón assessment", href: "https://v0-prototype-chi-eight.vercel.app", kind: "demo" },
+    ],
+    privateNote: "University lab project; the code isn't public.",
+    shots: [
+      { src: bravitoLogin, caption: "Sign-in" },
+      { src: timonTest, caption: "Multiple-intelligences assessment (Timón)" },
+    ],
+    group: "featured",
+  },
+  {
+    slug: "citypooling",
+    year: "2026",
+    title: "CityPooling",
+    subtitle: "Carpooling app for daily commutes and company trips",
+    area: "Mobility, mobile and backend",
+    summary:
+      "Drivers publish routes and recurring routines, passengers book seats, and communities keep trips among people who know each other. I work on the Flutter app and on the Firebase backend that runs bookings, payments and notifications.",
+    features: [
+      "Company routes: routines owned by a company, with seats, vehicle and instant booking, listed in driver search.",
+      "Passengers leave a company trip with a full refund up to a deadline; admins cancel departures with refunds and email notices.",
+      "One current-location service shared by Home, search and trip setup, which keeps the last location when a refresh fails.",
+      "Stricter Firestore and Storage rules: verified email for sensitive data, upload size and file type limits, phone validation, all covered by emulator tests.",
+      "Ratings recomputed inside transactions, and product analytics events in Mixpanel.",
+      "Web push notifications through the service worker, and an admin page that shares open trips over WhatsApp.",
+    ],
+    role: "Developer on a team of about eight. 220 commits across the app and the backend since October 2026.",
+    stack: ["Flutter", "Dart", "Firebase", "Cloud Functions", "Firestore", "Node.js", "Jest", "Mixpanel", "GitHub Actions"],
+    links: [],
+    privateNote: "Company repositories; the code isn't public.",
+    group: "featured",
+  },
+  {
+    slug: "aurea",
+    year: "2026",
+    title: "AUREA",
+    subtitle: "Automation layer over SIU Guaraní and Moodle",
+    area: "Education, hackathon",
+    summary:
+      "Built at HackAI 2026 for Universidad Austral. AUREA reads academic records from SIU Guaraní and keeps Moodle in step with them, starting with removing students from a course once SIU records that they passed it. During the hackathon it ran only on generated, realistic data.",
+    features: [
+      "Student office home with what awaits a decision, and a review flow that shows SIU, the rule and the course side by side for each case.",
+      "An audit log that explains what AUREA did and why, and removal rules the office can edit.",
+      "Student home with what to do, new grades, classes and notices, plus exams and progress through the study plan.",
+      "Teacher view with submissions to grade and the road to each section's grade record.",
+      "A grade check that reports disagreements between Moodle and SIU before any student is removed.",
+      "A redesign in Universidad Austral's look: night-blue institutional band, Austral blue actions and classical capitals, every colour pair checked at WCAG AA.",
+    ],
+    role: "Team of three. I built the office, student and teacher views, the grade check and the Austral-look redesign shown in the video.",
+    stack: ["TypeScript", "Node.js", "PostgreSQL", "Moodle", "Vitest", "Playwright", "ESLint", "Podman", "Nix"],
+    links: [{ label: "Project folder", href: `${REPO}/Hackathons/AUREA`, kind: "repo" }],
+    privateNote: "Hackathon repository; the code isn't public. The folder has the video and screenshots.",
+    video: { src: "/projects/aurea-demo.mp4", poster: aureaPoster, caption: "One-minute walkthrough on synthetic data: office, student and teacher" },
+    shots: [
+      { src: aureaReview, caption: "Office: reviewing one case" },
+      { src: aureaStudent, caption: "Student home" },
+    ],
+    group: "hackathon",
+  },
+  {
+    slug: "vinchi",
+    year: "2026",
+    title: "Vinchi",
+    subtitle: "Private payments with advanced yield, on Midnight",
+    area: "Blockchain, hackathon",
+    summary:
+      "Built for the Midnight hackathon. You deposit USDC for a term and get lUSDv right away for the principal plus the yield it will earn; you pay merchants privately with it, and when the lot matures it keeps earning as mUSDv. Midnight's note model keeps amounts and recipients off the public ledger.",
+    features: [
+      "Deposits mint the principal plus the advanced yield at 12% APR, one private note per lot.",
+      "Private payments to .midnight merchants consume lots oldest first; the change keeps its lot's maturity date.",
+      "A keeper snapshots the yield index at maturity and turns the lot into rebasing mUSDv.",
+      "The demo splits the screen into what you see (your decrypted notes) and what the network sees (commitments, nullifiers and the note tree root).",
+      "Compact contracts for the vault, batches, private transfers, merchant registry and yield index, plus a dApp that deposits through Lace on a local Midnight devnet.",
+    ],
+    role: "Team of three. I worked on the Midnight-native spec and the dApp front end, and built the simulated demo in the video.",
+    stack: ["Midnight Compact", "Zero-knowledge proofs", "TypeScript", "React", "Vite", "Lace", "Node.js", "Docker"],
+    links: [
+      { label: "Project folder", href: `${REPO}/Hackathons/Vinchi`, kind: "repo" },
+      { label: "Spec on GitHub", href: "https://github.com/ianespinillo/vinchi", kind: "repo" },
+    ],
+    video: { src: "/projects/vinchi-demo.mp4", poster: vinchiPaid, caption: "Simulated wallet: deposit, private payment, maturity and withdrawal" },
+    shots: [
+      { src: vinchiPay, caption: "Paying a merchant: which lot the money comes from" },
+      { src: vinchiPaid, caption: "After paying: the ledger only sees commitments and nullifiers" },
+    ],
+    group: "hackathon",
+  },
+  {
+    slug: "printscript",
+    year: "2025–26",
+    title: "PrintScript and Snippet Searcher",
+    subtitle: "An interpreter for a teaching language, and the platform that runs it",
+    area: "Languages, distributed systems",
+    summary:
+      "PrintScript is a small typed language built for the Software Engineering course: lexer, parser, semantic analysis, interpreter, formatter and linter. Snippet Searcher is the web platform around it, where users write, share, test, lint and format snippets, served by Spring Boot microservices.",
+    features: [
+      "Interpreter pipeline for language versions 1.0 and 1.1, with a REPL and a CLI to run, format and lint files.",
+      "Formatter and static analyzer configured with YAML rules.",
+      "Snippets are linted and formatted automatically through an outbox, and revalidated when the parser version changes.",
+      "A rule catalog with toggles and typed values, and per-snippet tests that report their result.",
+      "Interactive execution from the browser, with an input queue.",
+      "Deployed on Azure VMs behind NGINX with HTTPS, using Docker Compose, GitHub Actions and New Relic.",
+    ],
+    role: "2025: owned the snippet service and the infrastructure (200+ commits). 2026: sole contributor to the interpreter, plus the snippet service and the web UI.",
+    stack: ["Java 21", "Gradle", "Spring Boot", "PostgreSQL", "Redis", "Auth0", "React", "Vite", "Cypress", "Docker", "NGINX", "Azure", "New Relic"],
+    links: [
+      { label: "Interpreter on GitHub", href: "https://github.com/IngsisPrintScript2026/PrintScript", kind: "repo" },
+      { label: "2025 snippet service", href: "https://github.com/IngsisPrintScript/snippet-service-Ingsis", kind: "repo" },
+    ],
+    group: "featured",
+  },
+  {
+    slug: "uberclocked",
+    year: "2026",
+    title: "UberClocked",
+    subtitle: "Custom PC builder and hardware store",
+    area: "E-commerce, full stack",
+    summary:
+      "People pick parts for a custom PC and UberClocked checks that they fit together before checkout. It also has a hardware catalog, a community marketplace and company accounts with discounts.",
+    features: [
+      "Compatibility checks for sockets, memory and power supply while building a PC.",
+      "Catalog with filters by technical specification and product search by SKU.",
+      "Community posts where buyers show interest and pay to get the seller's contact.",
+      "Company accounts: users join their company by email domain and get its discount.",
+      "Checkout with Mercado Pago and product reviews per user.",
+    ],
+    role: "Backend with one teammate: users, companies and discounts, products, purchases and the community. 36 commits.",
+    stack: ["Java 21", "Spring Boot", "Spring Security", "Auth0", "PostgreSQL", "Mercado Pago", "React 19", "Vite", "TypeScript", "Tailwind", "Storybook", "Playwright"],
+    links: [
+      { label: "Open UberClocked", href: "https://uberclocked.vercel.app", kind: "demo" },
+      { label: "Backend on GitHub", href: "https://github.com/Uberclocked/backend", kind: "repo" },
+    ],
+    group: "university",
+  },
+  {
+    slug: "scolar",
+    year: "2026",
+    title: "Scolar",
+    subtitle: "School management for many institutions in one platform",
+    area: "Education, full stack",
+    summary:
+      "A global admin creates schools and each school's admin loads cycles, terms, subjects, courses, students and teachers. Grades, attendance, bulletins and a forum live in a web app that changes with each role.",
+    features: [
+      "Each institution's data is kept apart, and new admins get an email invite to set their password.",
+      "Access tokens signed with the platform's own RSA key, with a published JWKS.",
+      "Official bulletin, forum inbox, exports and bulk student import.",
+      "An in-app assistant and dark mode.",
+      "Runs with Docker Compose, with OpenAPI docs and a local mail catcher for development.",
+    ],
+    stack: ["Java", "Spring Boot", "PostgreSQL", "Next.js", "React", "TanStack Query", "Tailwind", "Docker"],
+    links: [],
+    privateNote: "Product in development; the code isn't public.",
+    group: "featured",
+  },
+  {
+    slug: "genopass",
+    year: "2026",
+    title: "GenoPass PRO",
+    subtitle: "Visitor access control with QR badges",
+    area: "Technical challenge, full stack",
+    summary:
+      "Built for the Geno Insights hiring challenge: a local-only visitor log became a central system where guards register visitors, issue QR badges and record exits.",
+    features: [
+      "Guard station with live visitor counts and webcam photo capture.",
+      "A QR badge per visit, scanned from the browser to record the exit.",
+      "Guard sign-in with hashed PINs.",
+      "Daily and historical visitor logs exported to Excel.",
+      "Unit and integration tests above 80% coverage.",
+    ],
+    stack: ["Java 21", "Spring Boot", "Spring Data JPA", "PostgreSQL", "Supabase Storage", "Apache POI", "React 19", "Vite", "JaCoCo"],
+    links: [
+      { label: "Open GenoPass", href: "https://genopasspro.vercel.app", kind: "demo" },
+      { label: "Code on GitHub", href: `${REPO}/Challenges/GenoPass`, kind: "repo" },
+    ],
+    shots: [{ src: genopassLogin, caption: "Guard sign-in" }],
+    group: "challenge",
+  },
+  {
+    slug: "zerodebt",
+    year: "2026",
+    title: "ZeroDebt",
+    subtitle: "Shared expenses and who owes whom",
+    area: "Android app",
+    summary:
+      "For trips, shared flats and dinners: everyone logs what they paid, and ZeroDebt works out the fewest transfers that settle the group.",
+    features: [
+      "Groups for trips, roommates or events.",
+      "Expenses with description, amount, date and who paid.",
+      "Balances that show exactly who owes whom, with the minimum number of payments.",
+      "Settled debts kept as payment history.",
+    ],
+    stack: ["Kotlin", "Jetpack Compose", "Material 3", "MVVM", "StateFlow", "Coroutines", "Navigation Compose"],
+    links: [
+      { label: "Download the APK", href: "/zeroDebt-SC.apk", kind: "download" },
+      { label: "Code on GitHub", href: "https://github.com/Santino2005/Santino-MobileApp-ZeroDebt", kind: "repo" },
+    ],
+    group: "featured",
+  },
+  {
+    slug: "nufli",
+    year: "2026",
+    title: "NuFli",
+    subtitle: "One backend for a nutrition app and a fitness app",
+    area: "Health, backend",
+    summary:
+      "Shared accounts, nutrition and training for two mobile apps, Nutrity and Flitness, with each domain kept separate and a daily energy balance that combines both.",
+    features: [
+      "Access tokens with rotating refresh tokens.",
+      "Calorie and macro targets from the Mifflin-St Jeor and TDEE formulas.",
+      "Training volume, estimated one-rep max and cardio energy burn.",
+      "OpenAPI docs and Flyway migrations.",
+    ],
+    stack: ["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "Flyway", "Docker"],
+    links: [{ label: "Code on GitHub", href: "https://github.com/Sownly/NuFli-bakcend", kind: "repo" }],
+    group: "more",
+  },
+  {
+    slug: "vir-ttend",
+    year: "2026",
+    title: "Vir-ttend",
+    subtitle: "School attendance with early dropout alerts",
+    area: "Education, contribution",
+    summary:
+      "A multi-tenant attendance system for primary and secondary schools, by day or by subject, with alerts for repeated absences and monthly reports.",
+    features: [
+      "A role-based onboarding tour in the client and the demo.",
+      "User management and role filters in the demo app.",
+      "Fixes to attendance persistence, absence justifications and alerts.",
+      "Docker setup.",
+    ],
+    role: "Contributor: the features listed above.",
+    stack: ["NestJS", "MikroORM", "PostgreSQL", "Redis", "Next.js", "React", "Turborepo"],
+    links: [{ label: "Code on GitHub", href: "https://github.com/ianespinillo/vir-ttend", kind: "repo" }],
+    group: "more",
+  },
+  {
+    slug: "segundos-fc",
+    year: "2026",
+    title: "Segundos FC",
+    subtitle: "Which World Cup 2026 matches are worth your time",
+    area: "Web, AI",
+    summary:
+      "Ranks the group-stage matches for each person from their favorite teams, time zone, free hours and taste for history or upsets.",
+    features: [
+      "Profile questions and favorite teams, saved in the browser.",
+      "Matches sorted into must-watch, relevant and highlights only.",
+      "Gemini adjusts the ranking weights, with a local fallback if it fails.",
+    ],
+    role: "Built with one teammate.",
+    stack: ["React", "Vite", "TypeScript", "Gemini API"],
+    links: [{ label: "Code on GitHub", href: "https://github.com/segundofs-fc/segundos-fc", kind: "repo" }],
+    group: "more",
+  },
+  {
+    slug: "quantumjam",
+    year: "2026",
+    title: "QuantumJam 2026",
+    subtitle: "Beating a classical method where it fails, with a quantum algorithm",
+    area: "Quantum computing, hackathon",
+    summary:
+      "A team of four computed the energy curve of a stretched H4 chain (8 qubits) with VQE and beat CCSD exactly where that classical method breaks down. Every energy was measured with shots, as on real hardware, and the whole judged zone landed within chemical accuracy. As an extra, we ran the problem on IBM's ibm_marrakesh processor and measured what error mitigation recovers.",
+    features: [
+      "Energy curve at 19 distances, each with its ±σ, against CCSD and the exact energy (FCI).",
+      "Beats CCSD in 7 of 7 stretched points (d ≥ 1.8 Å), all within chemical accuracy; maximum error 1.31 mHa.",
+      "Equilibrium distance R_e = 0.874 ± 0.077 Å and dissociation energy D_e = 318.4 ± 18.7 mHa.",
+      "A custom ansatz (19 excitations, 465 CZ gates) and grouped measurement with an optimal shot budget.",
+      "Noise model, error mitigation (symmetry post-selection, ZNE, readout correction) and tapering from 8 to 5 qubits.",
+      "A run on ibm_marrakesh: readout correction plus ZNE recovered 52 mHa of the noise error.",
+    ],
+    role: "Team of four. I computed the classical references (HF, CCSD, FCI), built the shared noise model, the ansatz comparison, error mitigation and qubit tapering, and the results page in the video.",
+    stack: ["Python", "Qiskit", "Qiskit Aer", "Qiskit IBM Runtime", "PySCF", "Jupyter", "Nix"],
+    links: [
+      { label: "Project folder and results", href: `${REPO}/Hackathons/QuantumJam`, kind: "repo" },
+      { label: "Team repository", href: "https://github.com/Santiago-Garrote/QJ", kind: "repo" },
+    ],
+    video: { src: "/projects/quantumjam-demo.mp4", poster: qjCurve, caption: "The results page: energy curve, error against FCI, hardware run and decisions" },
+    shots: [
+      { src: qjCurve, caption: "VQE follows the exact energy while CCSD drifts up to 30.6 mHa away" },
+      { src: qjHardware, caption: "The same problem on ibm_marrakesh, before and after mitigation" },
+    ],
+    group: "hackathon",
+  },
+  {
+    slug: "besysoft",
+    year: "2026",
+    title: "Sales manager",
+    subtitle: "Console app for a store's products, sellers and sales",
+    area: "Technical challenge, Java",
+    summary:
+      "Built for the Besysoft hiring challenge: a layered Java application for a store's catalog, sellers and sales, with commissions.",
+    features: [
+      "Model, repository, service and CLI layers with single responsibilities.",
+      "Results returned as values instead of exceptions, with one error handler.",
+      "Command-line interface with Picocli.",
+    ],
+    stack: ["Java 21", "Gradle", "Picocli", "JUnit"],
+    links: [{ label: "Code on GitHub", href: `${REPO}/Challenges/BesysoftChallenge`, kind: "repo" }],
+    group: "challenge",
+  },
+  {
+    slug: "tome",
+    year: "2025",
+    title: "Tome",
+    subtitle: "Personal libraries and book clubs",
+    area: "Full stack, bootcamp",
+    summary:
+      "People keep a personal and a public library, add books in bulk from CSV, and run book clubs with invites and discussions.",
+    features: [
+      "Search, filters and bulk upload from CSV files.",
+      "Book clubs: create, invite, subscribe and share.",
+      "Sign-in with Okta on the frontend and the backend.",
+      "Database tests in isolated containers with Testcontainers.",
+    ],
+    role: "Team of four. I built my own backend and frontend in the bootcamp.",
+    stack: ["Kotlin", "Spring Boot", "Okta", "PostgreSQL", "Testcontainers", "JaCoCo", "ktlint", "Next.js", "TypeScript", "shadcn/ui"],
+    links: [{ label: "Code on GitHub", href: `${REPO}/Tome`, kind: "repo" }],
+    group: "more",
+  },
+  {
+    slug: "baby-io",
+    year: "2025",
+    title: "Baby-IO",
+    subtitle: "Baby monitor with sensors and a phone app",
+    area: "Hardware and IoT",
+    summary:
+      "An Arduino reads sound, movement and temperature to tell whether a baby is awake, and caregivers see the state live on their phone. An electronics project with Rawson and Ritondale.",
+    features: [
+      "Sound, motion and temperature sensors on an Arduino.",
+      "Readings sent to a Spring Boot backend over MQTT.",
+      "Live updates to caregivers over WebSockets.",
+      "React app packaged for Android with Capacitor.",
+    ],
+    stack: ["Arduino C++", "Java 17", "Spring Boot", "MQTT", "WebSockets", "React 19", "Capacitor", "PostgreSQL"],
+    links: [{ label: "Code on GitHub", href: `${REPO}/IngenieriaAustral/Baby-IO`, kind: "repo" }],
+    group: "university",
+  },
+  {
+    slug: "email-service",
+    year: "2025",
+    title: "Email service",
+    subtitle: "Email API that switches provider when one fails",
+    area: "Technical challenge, backend",
+    summary:
+      "Built for the Sirius hiring challenge: a REST API that sends email through SparkPost and falls back to SendGrid when SparkPost fails.",
+    features: [
+      "Automatic failover between providers.",
+      "Auth0 tokens with user and admin roles.",
+      "Runs with Docker Compose.",
+    ],
+    stack: ["Java", "Spring Boot", "Spring Security", "Auth0", "SendGrid", "SparkPost", "PostgreSQL", "Docker"],
+    links: [{ label: "Code on GitHub", href: `${REPO}/Challenges/SiriusChallenge`, kind: "repo" }],
+    group: "challenge",
+  },
+  {
+    slug: "chess",
+    year: "2025",
+    title: "Chess engine",
+    subtitle: "Chess rules kept apart from the interface",
+    area: "Academic",
+    summary: "A chess engine in Java and Kotlin where the board rules don't depend on the interface that draws them.",
+    features: [
+      "Check, checkmate, castling, promotion and the pawn's double step.",
+      "Factories and polymorphic move validators.",
+    ],
+    stack: ["Java 21", "Kotlin", "Gradle", "JUnit 5"],
+    links: [{ label: "Code on GitHub", href: `${REPO}/IngenieriaAustral/MyChessWithUI`, kind: "repo" }],
+    group: "university",
+  },
+  {
+    slug: "tictactoe",
+    year: "2025",
+    title: "Immutable tic-tac-toe",
+    subtitle: "A game where no state is ever modified",
+    area: "Academic",
+    summary: "Every move builds a new board instead of changing the old one.",
+    features: [
+      "Fully immutable game state.",
+      "Over 85% coverage, with Checkstyle and Spotless enforcing Google Java style.",
+    ],
+    stack: ["Java 21", "Gradle", "JaCoCo", "Checkstyle", "Spotless"],
+    links: [{ label: "Code on GitHub", href: `${REPO}/IngenieriaAustral/InmutableTicTacToe`, kind: "repo" }],
+    group: "university",
+  },
+  {
+    slug: "algorithms",
+    year: "2024–25",
+    title: "Data structures and algorithms",
+    subtitle: "Coursework library from Universidad Austral",
+    area: "Academic",
+    summary: "Data structures, sorting, search and compression algorithms, implemented and measured.",
+    features: [
+      "Red-black and randomized binary search trees.",
+      "Huffman, Burrows-Wheeler, run-length and move-to-front compression.",
+      "Ternary search tries, R-way tries and Rabin-Karp.",
+      "Sorting algorithms measured empirically.",
+    ],
+    stack: ["Java", "Gradle", "JUnit 5", "JaCoCo"],
+    links: [{ label: "Code on GitHub", href: `${REPO}/IngenieriaAustral/Algorithms`, kind: "repo" }],
+    group: "university",
+  },
+];

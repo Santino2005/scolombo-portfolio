@@ -10,6 +10,13 @@
   --highlight: #E9C46A;
   --muted: #6B7280;
   --border: #E5E7EB;
+
+  /* Project views */
+  --ink: #141826;
+  --graphite: #5B6472;
+  --mist: #F2F3F5;
+  --chip: #E4E7EC;
+  --rule: #D9DEE5;
 }
 
 @theme {
@@ -22,8 +29,15 @@
   --color-highlight: var(--highlight);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-mist: var(--mist);
+  --color-chip: var(--chip);
+  --color-rule: var(--rule);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-schibsted), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 

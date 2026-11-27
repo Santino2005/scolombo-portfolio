@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantumJam 2026 resultados</title>
+<meta name="description" content="Curva de energía de la cadena H4 con VQE frente a CCSD y FCI: resultados del equipo en la QuantumJam 2026, con la corrida en hardware real de IBM.">
+<script>
+  // Motion: real visitors get the draw-in unless they ask for reduced motion; ?motion=1 forces it (used for the demo video).
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get("motion") === "1") document.documentElement.classList.add("force-motion");
+    if (q.get("theme") === "dark" || q.get("theme") === "light") document.documentElement.setAttribute("data-theme", q.get("theme"));
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <span><strong>QuantumJam 2026</strong> &nbsp;Hackathon de computación cuántica</span>
+    <span>Cadena lineal H<sub>4</sub>, base STO-3G, 8 qubits</span>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1 id="headline">Al estirar la molécula, CCSD se equivoca por decenas de miliHartree. <span class="turn">El VQE no.</span></h1>
+      <p class="lede measure" id="lede">
+        Cuatro átomos de hidrógeno en fila. Cerca del equilibrio, cualquier método clásico serio acierta su energía.
+        Cuando separás los átomos, los electrones dejan de caber en una sola configuración y CCSD, el método clásico de referencia,
+        empieza a fallar. En la QuantumJam 2026 calculamos la curva completa con un algoritmo cuántico variacional (VQE)
+        en un simulador de 8 qubits, midiendo cada energía con <em>shots</em> como en una computadora cuántica de verdad,
+        y la comparamos con la respuesta exacta (FCI).
+      </p>
+    </div>
+
+    <figure class="fig" id="fig-curve">
+      <div class="fig-head">
+        <div>
+          <p class="fig-title">Energía de la cadena según la distancia entre átomos</p>
+          <p class="fig-sub">Energía total en Hartree; cada punto del VQE lleva su barra ±σ. Pasá el cursor (o usá las flechas) para ver cada distancia.</p>
+        </div>
+        <ul class="legend" aria-label="Series">
+          <li><span class="key dot k-vqe"></span>VQE medido ±σ</li>
+          <li><span class="key k-fci"></span>FCI (exacta)</li>
+          <li><span class="key k-ccsd"></span>CCSD</li>
+          <li><span class="key zone"></span>zona estirada, d ≥ 1,8 Å</li>
+        </ul>
+      </div>
+      <div class="chart" id="chart-curve" tabindex="0" role="img" aria-label="Curva de energía: VQE, CCSD y FCI entre 0,6 y 3,0 Å">
+        <div class="chain" aria-hidden="true">
+          <svg id="chain-svg" viewBox="0 0 520 30" preserveAspectRatio="xMinYMid meet"></svg>
+          <span class="d-read" id="chain-d"></span>
+        </div>
+        <div class="tip" id="tip-curve"></div>
+      </div>
+      <p class="source" id="src-curve"></p>
+    </figure>
+
+    <dl class="verdict" id="verdict"></dl>
+
+    <section id="error">
+      <div class="measure">
+          <h2>El error, distancia por distancia</h2>
+          <p>
+            La curva de arriba esconde lo importante: las diferencias que se juegan acá son de miliHartree (mHa), mil veces más chicas
+            que la escala de la energía. Este gráfico muestra cuánto se aleja cada método de la respuesta exacta, en escala logarítmica.
+          </p>
+          <p>
+            El desafío pedía ganarle a CCSD desde 1,8 Å <em>contando la barra de error</em>: |E<sub>VQE</sub> − E<sub>FCI</sub>| + σ &lt; |E<sub>CCSD</sub> − E<sub>FCI</sub>|.
+            La meta máxima era la <em>precisión química</em>, un error menor a 1,6 mHa, la franja verde.
+          </p>
+          <p id="error-text"></p>
+      </div>
+      <figure class="fig">
+        <div class="fig-head">
+          <div>
+            <p class="fig-title">Distancia a la energía exacta (FCI)</p>
+            <p class="fig-sub">|E − E<sub>FCI</sub>| en mHa, escala logarítmica. Cada barra del VQE sube hasta |E − E<sub>FCI</sub>| + σ, la cantidad que el criterio compara con CCSD.</p>
+          </div>
+          <ul class="legend" aria-label="Series">
+            <li><span class="key dot k-vqe"></span>VQE, hasta +σ</li>
+            <li><span class="key k-ccsd"></span>CCSD</li>
+            <li><span class="key band"></span>precisión química (&lt; 1,6 mHa)</li>
+          </ul>
+        </div>
+        <div class="chart" id="chart-error" tabindex="0" role="img" aria-label="Error frente a FCI por distancia, VQE y CCSD, escala logarítmica">
+          <div class="tip" id="tip-error"></div>
+        </div>
+        <p class="source" id="src-error"></p>
+      </figure>
+    </section>
+
+    <section id="tabla">
+      <h2>Cada punto de la curva</h2>
+      <p class="measure">
+        Diecinueve distancias, todas medidas con <code>SamplerV2</code> de <code>qiskit_aer</code>: la energía sale de contar resultados
+        de mediciones (bitstrings), nunca de leer el estado simulado. Los <em>shots</em> se reparten donde se juzga el desafío:
+        en la zona estirada se apunta a σ ≈ 0,8 mHa, y en el resto alcanza con σ ≈ 3 mHa.
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla por punto">
+        <table id="table">
+          <thead></thead>
+          <tbody></tbody>
+          <caption id="table-caption"></caption>
+        </table>
+      </div>
+    </section>
+
+    <section id="hardware">
+      <div class="measure">
+        <h2>Lo mismo, en un procesador cuántico real</h2>
+        <p>
+          Fuera del desafío central, corrimos un punto estirado (d = 2,4 Å) en <strong>ibm_marrakesh</strong>, un IBM Heron r2 de 156 qubits.
+          El ansatz completo tiene 465 compuertas <code>cz</code>: en el hardware de hoy eso es puro ruido. Antes de gastar tiempo de QPU
+          emulamos el equipo con su calibración y barrimos el tamaño del circuito; el mejor resultó ser uno de 2 operadores, con 28 <code>cz</code>.
+        </p>
+        <p id="hw-text"></p>
+      </div>
+      <figure class="fig">
+        <div class="fig-head">
+          <div>
+            <p class="fig-title">ibm_marrakesh frente a la simulación, d = 2,4 Å</p>
+            <p class="fig-sub">Error frente a FCI en mHa (más a la izquierda es mejor). Las barras son ±σ.</p>
+          </div>
+          <ul class="legend" aria-label="Series">
+            <li><span class="key dot k-hw"></span>equipo real</li>
+            <li><span class="key dot k-vqe"></span>simulación</li>
+            <li><span class="key dot k-ccsd"></span>CCSD</li>
+            <li><span class="key dot k-fci"></span>Hartree-Fock</li>
+          </ul>
+        </div>
+        <div class="chart" id="chart-hw" tabindex="0" role="img" aria-label="Error frente a FCI en ibm_marrakesh, emulación y referencias">
+          <div class="tip" id="tip-hw"></div>
+        </div>
+        <p class="source" id="src-hw"></p>
+      </figure>
+
+      <div class="two" style="margin-top:28px">
+        <div>
+          <h3>Más operadores, peor resultado</h3>
+          <p class="measure" style="color:var(--ink-2);font-size:.98rem">Sin ruido, agregar operadores acerca el circuito a la respuesta exacta. Con el ruido de ibm_marrakesh, cada <code>cz</code> extra cuesta más de lo que aporta.</p>
+          <div class="table-wrap small-table"><table id="table-scan"><thead></thead><tbody></tbody><caption id="cap-scan"></caption></table></div>
+        </div>
+        <div>
+          <h3>Ruido y mitigación en simulación, d = 1,8 Å</h3>
+          <p class="measure" style="color:var(--ink-2);font-size:.98rem">Con el modelo de ruido común del enunciado (0,1 % por <code>cz</code>), el ansatz completo pierde ~320 mHa. La mitigación recupera mucho, pero no alcanza para ganarle a CCSD.</p>
+          <div class="table-wrap small-table"><table id="table-mit"><thead></thead><tbody></tbody><caption id="cap-mit"></caption></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="decisiones">
+      <div class="two">
+        <div>
+          <h2>Decisiones que importaron</h2>
+          <ul class="ledger" id="decisions"></ul>
+        </div>
+        <div>
+          <h2>Lo que no funcionó</h2>
+          <ul class="ledger" id="failures"></ul>
+        </div>
+      </div>
+      <p class="source" style="margin-top:14px">Fuente: sección 7 y markdowns de decisiones de <code>notebooks/h4_vqe.ipynb</code>; ADRs en <code>docs/adr/</code>.</p>
+    </section>
+
+    <section id="equipo">
+      <div class="measure">
+        <h2>Cómo se hizo y quién lo hizo</h2>
+        <p>
+          Python con Qiskit 2.5, qiskit-aer 0.17 y PySCF 2.14; el entregable es un notebook autocontenido que corre entero en Colab en unos
+          minutos. Las referencias clásicas (HF, CCSD, FCI) salen de PySCF y sirven solo para comparar. Cada decisión de infraestructura quedó
+          registrada como ADR y cada tema tiene una explicación en lenguaje simple en <code>docs/eli5/</code>.
+        </p>
+        <p>Según el historial de git del repositorio (autor de cada commit en <code>main</code>):</p>
+      </div>
+      <div class="team" id="team"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="foot-run"></p>
+    <p>Repositorio: <a href="https://github.com/Santiago-Garrote/QJ">github.com/Santiago-Garrote/QJ</a>. Tipografía IBM Plex (SIL Open Font License). Esta página funciona sin conexión: abrí <code>results/index.html</code> en el navegador.</p>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
