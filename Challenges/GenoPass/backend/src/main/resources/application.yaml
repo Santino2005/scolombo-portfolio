@@ -2,10 +2,11 @@ spring:
   application:
     name: scolombo
 
+  # Every credential comes from the environment (Render in production, backend/.env locally).
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/postgres}
-    username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD:postgres}
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
     hikari:
       data-source-properties:
@@ -27,6 +28,15 @@ server:
   port: ${PORT:8080}
 
 supabase:
-  url: ${SUPABASE_URL:https://mock.supabase.co}
-  service-key: ${SUPABASE_SERVICE_KEY:mock-key}
+  url: ${SUPABASE_URL}
+  service-key: ${SUPABASE_SERVICE_KEY}
   bucket: ${SUPABASE_BUCKET:visitors}
+
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
+# Optional demo guard; nothing is seeded when either is empty.
+demo:
+  guard:
+    username: ${DEMO_GUARD_USERNAME:}
+    pin: ${DEMO_GUARD_PIN:}

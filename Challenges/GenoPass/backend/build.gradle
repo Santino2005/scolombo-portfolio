@@ -3,6 +3,8 @@ plugins {
 	id 'org.springframework.boot' version '4.0.6'
 	id 'io.spring.dependency-management' version '1.1.7'
 	id 'jacoco'
+	id 'checkstyle'
+	id 'com.diffplug.spotless' version '8.0.0'
 }
 
 group = 'com.geno-insights'
@@ -62,10 +64,35 @@ jacocoTestCoverageVerification {
 	violationRules {
 		rule {
 			limit {
+				counter = 'INSTRUCTION'
+				minimum = 0.80
+			}
+			limit {
+				counter = 'LINE'
+				minimum = 0.80
+			}
+			limit {
+				counter = 'BRANCH'
 				minimum = 0.80
 			}
 		}
 	}
+}
+
+spotless {
+	java {
+		target 'src/**/*.java'
+		palantirJavaFormat('2.83.0')
+		removeUnusedImports()
+		trimTrailingWhitespace()
+		endWithNewline()
+	}
+}
+
+checkstyle {
+	toolVersion = '10.26.1'
+	configFile = file('config/checkstyle/checkstyle.xml')
+	maxWarnings = 0
 }
 
 check.dependsOn jacocoTestCoverageVerification

@@ -1,7 +1,13 @@
 package com.geno_insights.scolombo.guard.service;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
 import com.geno_insights.scolombo.guard.model.entity.Guard;
 import com.geno_insights.scolombo.guard.repository.GuardRepository;
+import java.lang.reflect.Field;
+import java.util.Optional;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -9,13 +15,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-
-import java.lang.reflect.Field;
-import java.util.Optional;
-import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class GuardServiceTest {
@@ -53,20 +52,18 @@ class GuardServiceTest {
     void login_InvalidPin_ThrowsException() {
         when(guardRepository.findByUserName("guardAdmin")).thenReturn(Optional.of(testGuard));
 
-        RuntimeException exception = assertThrows(RuntimeException.class, () ->
-                guardService.login("guardAdmin", "wrongPin")
-        );
-        assertEquals("Invalid pin", exception.getMessage());
+        InvalidCredentialsException exception =
+                assertThrows(InvalidCredentialsException.class, () -> guardService.login("guardAdmin", "wrongPin"));
+        assertEquals(InvalidCredentialsException.MESSAGE, exception.getMessage());
     }
 
     @Test
     void login_GuardNotFound_ThrowsException() {
         when(guardRepository.findByUserName("unknown")).thenReturn(Optional.empty());
 
-        RuntimeException exception = assertThrows(RuntimeException.class, () ->
-                guardService.login("unknown", "1234")
-        );
-        assertEquals("Guard not found", exception.getMessage());
+        InvalidCredentialsException exception =
+                assertThrows(InvalidCredentialsException.class, () -> guardService.login("unknown", "1234"));
+        assertEquals(InvalidCredentialsException.MESSAGE, exception.getMessage());
     }
 
     @Test
@@ -83,17 +80,15 @@ class GuardServiceTest {
 
     @Test
     void register_EmptyUsername_ThrowsException() {
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
-                guardService.register("", "1234")
-        );
+        IllegalArgumentException exception =
+                assertThrows(IllegalArgumentException.class, () -> guardService.register("", "1234"));
         assertEquals("Username cannot be empty", exception.getMessage());
     }
 
     @Test
     void register_EmptyPin_ThrowsException() {
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
-                guardService.register("newGuard", "  ")
-        );
+        IllegalArgumentException exception =
+                assertThrows(IllegalArgumentException.class, () -> guardService.register("newGuard", "  "));
         assertEquals("PIN cannot be empty", exception.getMessage());
     }
 
@@ -101,9 +96,8 @@ class GuardServiceTest {
     void register_AlreadyExists_ThrowsException() {
         when(guardRepository.findByUserName("guardAdmin")).thenReturn(Optional.of(testGuard));
 
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
-                guardService.register("guardAdmin", "1234")
-        );
+        IllegalArgumentException exception =
+                assertThrows(IllegalArgumentException.class, () -> guardService.register("guardAdmin", "1234"));
         assertEquals("Guard username already exists", exception.getMessage());
     }
 }

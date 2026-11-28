@@ -1,25 +1,24 @@
 package com.geno_insights.scolombo.visit.service;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
 import com.geno_insights.scolombo.visit.model.entity.Visit;
 import com.geno_insights.scolombo.visit.repository.VisitRepository;
 import com.geno_insights.scolombo.visitor.model.entity.Sector;
 import com.geno_insights.scolombo.visitor.model.entity.Visitor;
 import com.geno_insights.scolombo.visitor.service.VisitorService;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class VisitServiceTest {
@@ -65,9 +64,8 @@ class VisitServiceTest {
         when(visitorService.findByDni("40123456")).thenReturn(testVisitor);
         when(visitRepository.findByVisitorAndExitTimeIsNull(testVisitor)).thenReturn(Optional.of(testVisit));
 
-        RuntimeException ex = assertThrows(RuntimeException.class, () ->
-                visitService.registerEntry("40123456", Sector.Operaciones)
-        );
+        RuntimeException ex =
+                assertThrows(RuntimeException.class, () -> visitService.registerEntry("40123456", Sector.Operaciones));
         assertEquals("Visitor already inside", ex.getMessage());
     }
 
@@ -86,9 +84,7 @@ class VisitServiceTest {
     void registerExit_VisitNotFound_ThrowsException() {
         when(visitRepository.findByQrToken("invalid-token")).thenReturn(Optional.empty());
 
-        RuntimeException ex = assertThrows(RuntimeException.class, () ->
-                visitService.registerExit("invalid-token")
-        );
+        RuntimeException ex = assertThrows(RuntimeException.class, () -> visitService.registerExit("invalid-token"));
         assertEquals("Visit not found", ex.getMessage());
     }
 
@@ -98,9 +94,7 @@ class VisitServiceTest {
         String token = testVisit.getQrToken();
         when(visitRepository.findByQrToken(token)).thenReturn(Optional.of(testVisit));
 
-        RuntimeException ex = assertThrows(RuntimeException.class, () ->
-                visitService.registerExit(token)
-        );
+        RuntimeException ex = assertThrows(RuntimeException.class, () -> visitService.registerExit(token));
         assertEquals("Visit already closed", ex.getMessage());
     }
 
@@ -117,9 +111,7 @@ class VisitServiceTest {
     void getCredential_NotFound_ThrowsException() {
         when(visitRepository.findByQrToken("non-existent")).thenReturn(Optional.empty());
 
-        RuntimeException ex = assertThrows(RuntimeException.class, () ->
-                visitService.getCredential("non-existent")
-        );
+        RuntimeException ex = assertThrows(RuntimeException.class, () -> visitService.getCredential("non-existent"));
         assertEquals("Visit not found", ex.getMessage());
     }
 
@@ -152,9 +144,7 @@ class VisitServiceTest {
     void getActiveCredentialByDni_NotFound_ThrowsException() {
         when(visitRepository.findByVisitorDniAndExitTimeIsNull("999")).thenReturn(Optional.empty());
 
-        RuntimeException ex = assertThrows(RuntimeException.class, () ->
-                visitService.getActiveCredentialByDni("999")
-        );
+        RuntimeException ex = assertThrows(RuntimeException.class, () -> visitService.getActiveCredentialByDni("999"));
         assertEquals("No hay visita activa para este DNI", ex.getMessage());
     }
 

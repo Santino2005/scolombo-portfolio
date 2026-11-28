@@ -1,9 +1,18 @@
 package com.geno_insights.scolombo.visit.controller;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
 import com.geno_insights.scolombo.visit.model.entity.Visit;
 import com.geno_insights.scolombo.visit.service.VisitService;
 import com.geno_insights.scolombo.visitor.model.entity.Sector;
 import com.geno_insights.scolombo.visitor.model.entity.Visitor;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -12,16 +21,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.UUID;
-
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @ExtendWith(MockitoExtension.class)
 class VisitControllerTest {
@@ -40,7 +39,8 @@ class VisitControllerTest {
     void setUp() {
         mockMvc = MockMvcBuilders.standaloneSetup(visitController).build();
 
-        Visitor visitor = new Visitor("40123456", "Juan Perez", "Tech Corp", Sector.Operaciones, "https://photo.url/1.jpg");
+        Visitor visitor =
+                new Visitor("40123456", "Juan Perez", "Tech Corp", Sector.Operaciones, "https://photo.url/1.jpg");
         testVisit = new Visit();
         testVisit.setVisitor(visitor);
         testVisit.setSector(Sector.Operaciones);
@@ -52,9 +52,7 @@ class VisitControllerTest {
     void registerEntry_Success() throws Exception {
         when(visitService.registerEntry(eq("40123456"), any(Sector.class))).thenReturn(testVisit);
 
-        mockMvc.perform(post("/visit")
-                        .param("dni", "40123456")
-                        .param("sector", "Operaciones"))
+        mockMvc.perform(post("/visit").param("dni", "40123456").param("sector", "Operaciones"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.qrToken").value(testVisit.getQrToken()));
     }

@@ -1,23 +1,66 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
 import { loginGuard, registerGuard } from "../api/guardApi";
+import { pingHealth } from "../api/healthApi";
 import { APP_CONFIG } from "../constants/config";
 import { ROUTES } from "../constants/routes";
-import { IconUser, IconLock, IconZap } from "../components/Icons";
+import { IconUser, IconLock, IconZap, IconRefresh } from "../components/Icons";
+import { isGuardLogged, saveGuardSession } from "../utils/session";
+import { getDemoCredentials } from "../utils/demoCredentials";
+
+// Errors that mean "the backend did not answer", typically a cold start on the
+// free hosting plan. They get a retry instead of a plain error.
+const WAKE_UP_ERROR_KINDS = new Set(["timeout", "network", "unavailable"]);
+
+const SERVER_STATUS_TEXT = {
+    checking: "Conectando con el servidor…",
+    online: "Servidor en línea",
+    offline:
+        "El servidor todavía no responde: puede estar iniciándose (plan gratuito). Podés intentar ingresar igual.",
+};
 
 export default function LoginPage() {
+    if (isGuardLogged()) {
+        return <Navigate to={ROUTES.GUARD} replace />;
+    }
+    return <LoginForm />;
+}
+
+function LoginForm() {
     const [mode, setMode] = useState("login"); // "login" | "register"
     const [username, setUsername] = useState("");
     const [pin, setPin] = useState("");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const [wakingUp, setWakingUp] = useState(false);
     const [successMessage, setSuccessMessage] = useState("");
+    const [serverStatus, setServerStatus] = useState("checking");
     const navigate = useNavigate();
+    const demo = getDemoCredentials();
 
-    async function handleSubmit(event) {
-        event.preventDefault();
+    useEffect(() => {
+        let active = true;
+        pingHealth()
+            .then(() => active && setServerStatus("online"))
+            .catch(() => active && setServerStatus("offline"));
+        return () => {
+            active = false;
+        };
+    }, []);
+
+    function resetMessages() {
         setError("");
+        setWakingUp(false);
         setSuccessMessage("");
+    }
+
+    function switchMode(nextMode) {
+        setMode(nextMode);
+        resetMessages();
+    }
+
+    async function submit() {
+        resetMessages();
 
         const cleanUser = username.trim();
         const cleanPin = pin.trim();
@@ -31,8 +74,8 @@ export default function LoginPage() {
             setLoading(true);
             if (mode === "login") {
                 await loginGuard(cleanUser, cleanPin);
-                localStorage.setItem(APP_CONFIG.STORAGE_KEYS.GUARD_LOGGED, "true");
-                localStorage.setItem(APP_CONFIG.STORAGE_KEYS.GUARD_USER, cleanUser);
+                saveGuardSession(cleanUser);
+                setServerStatus("online");
                 navigate(ROUTES.GUARD);
             } else {
                 await registerGuard(cleanUser, cleanPin);
@@ -40,23 +83,29 @@ export default function LoginPage() {
                 setMode("login");
             }
         } catch (err) {
-            if (mode === "login") {
-                setError(err.message || "Credenciales inválidas. Verifique usuario y PIN.");
-            } else {
-                setError(err.message || "No se pudo registrar el guardia. Es posible que el usuario ya exista.");
-            }
+            setWakingUp(WAKE_UP_ERROR_KINDS.has(err.kind));
+            const fallback =
+                mode === "login"
+                    ? "Credenciales inválidas. Verifique usuario y PIN."
+                    : "No se pudo registrar el guardia. Es posible que el usuario ya exista.";
+            setError(err.message || fallback);
         } finally {
             setLoading(false);
         }
     }
 
-    function handleUseDemo() {
-        setUsername("admin");
-        setPin("admin");
-        setError("");
-        setSuccessMessage("");
-        setMode("login");
+    function handleSubmit(event) {
+        event.preventDefault();
+        submit();
     }
+
+    function handleUseDemo() {
+        setUsername(demo.username);
+        setPin(demo.pin);
+        switchMode("login");
+    }
+
+    const submitLabel = mode === "login" ? "Ingresar al Sistema" : "Crear Cuenta de Guardia";
 
     return (
         <main className="auth-page">
@@ -69,43 +118,59 @@ export default function LoginPage() {
                 <h1 className="auth-title">{APP_CONFIG.APP_NAME}</h1>
                 <p className="auth-subtitle">{APP_CONFIG.APP_SUBTITLE}</p>
 
+                <p className={`server-status ${serverStatus}`} role="status" aria-live="polite">
+                    <span className="server-status-dot" aria-hidden="true"></span>
+                    {SERVER_STATUS_TEXT[serverStatus]}
+                </p>
+
                 <div className="auth-tabs">
                     <button
                         type="button"
                         className={`auth-tab ${mode === "login" ? "active" : ""}`}
-                        onClick={() => {
-                            setMode("login");
-                            setError("");
-                            setSuccessMessage("");
-                        }}
+                        onClick={() => switchMode("login")}
                     >
                         Iniciar Sesión
                     </button>
                     <button
                         type="button"
                         className={`auth-tab ${mode === "register" ? "active" : ""}`}
-                        onClick={() => {
-                            setMode("register");
-                            setError("");
-                            setSuccessMessage("");
-                        }}
+                        onClick={() => switchMode("register")}
                     >
                         Registrar Guardia
                     </button>
                 </div>
 
-                {error && <div className="alert-box error">{error}</div>}
-                {successMessage && <div className="alert-box success">{successMessage}</div>}
+                {error && (
+                    <div className={`alert-box ${wakingUp ? "warning" : "error"}`} role="alert">
+                        {wakingUp && <strong className="alert-title">Despertando el servidor…</strong>}
+                        <span>{error}</span>
+                        {wakingUp && (
+                            <button type="button" className="btn-retry" onClick={submit} disabled={loading}>
+                                <IconRefresh size={14} className="inline-icon" />
+                                <span>Reintentar</span>
+                            </button>
+                        )}
+                    </div>
+                )}
+                {successMessage && (
+                    <div className="alert-box success" role="status">
+                        {successMessage}
+                    </div>
+                )}
 
-                <form onSubmit={handleSubmit} className="auth-form">
+                <form onSubmit={handleSubmit} className="auth-form" noValidate>
                     <div className="input-group">
-                        <label className="input-label">Usuario</label>
+                        <label className="input-label" htmlFor="login-username">
+                            Usuario
+                        </label>
                         <div className="input-wrapper">
                             <span className="input-icon">
                                 <IconUser size={16} />
                             </span>
                             <input
+                                id="login-username"
                                 placeholder="Usuario de guardia"
+                                autoComplete="username"
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
                                 disabled={loading}
@@ -115,14 +180,18 @@ export default function LoginPage() {
                     </div>
 
                     <div className="input-group">
-                        <label className="input-label">PIN de Seguridad</label>
+                        <label className="input-label" htmlFor="login-pin">
+                            PIN de Seguridad
+                        </label>
                         <div className="input-wrapper">
                             <span className="input-icon">
                                 <IconLock size={16} />
                             </span>
                             <input
+                                id="login-pin"
                                 placeholder="••••"
                                 type="password"
+                                autoComplete={mode === "login" ? "current-password" : "new-password"}
                                 value={pin}
                                 onChange={(e) => setPin(e.target.value)}
                                 disabled={loading}
@@ -130,29 +199,28 @@ export default function LoginPage() {
                         </div>
                     </div>
 
-                    <button type="submit" className="btn-primary auth-submit-btn" disabled={loading}>
-                        {loading ? (
-                            <span className="spinner"></span>
-                        ) : mode === "login" ? (
-                            "Ingresar al Sistema"
-                        ) : (
-                            "Crear Cuenta de Guardia"
-                        )}
+                    <button
+                        type="submit"
+                        className="btn-primary auth-submit-btn"
+                        disabled={loading}
+                        aria-busy={loading}
+                        aria-label={loading ? "Procesando…" : submitLabel}
+                    >
+                        {loading ? <span className="spinner" aria-hidden="true"></span> : submitLabel}
                     </button>
                 </form>
 
-                <div className="demo-credentials-box">
-                    <div className="demo-title">Acceso rápido para evaluación / demo:</div>
-                    <button
-                        type="button"
-                        className="btn-demo"
-                        onClick={handleUseDemo}
-                        disabled={loading}
-                    >
-                        <IconZap size={14} className="inline-icon" />
-                        <span>Usar credenciales Demo (admin / admin)</span>
-                    </button>
-                </div>
+                {demo && (
+                    <div className="demo-credentials-box">
+                        <div className="demo-title">Acceso rápido para evaluación / demo:</div>
+                        <button type="button" className="btn-demo" onClick={handleUseDemo} disabled={loading}>
+                            <IconZap size={14} className="inline-icon" />
+                            <span>
+                                Usar credenciales Demo ({demo.username} / {demo.pin})
+                            </span>
+                        </button>
+                    </div>
+                )}
             </div>
         </main>
     );

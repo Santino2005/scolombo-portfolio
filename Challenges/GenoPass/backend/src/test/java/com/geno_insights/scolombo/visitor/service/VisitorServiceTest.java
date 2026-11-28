@@ -1,10 +1,15 @@
 package com.geno_insights.scolombo.visitor.service;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
 import com.geno_insights.scolombo.storage.SupabaseStorageService;
 import com.geno_insights.scolombo.visitor.model.dto.CreateVisitorDto;
 import com.geno_insights.scolombo.visitor.model.entity.Sector;
 import com.geno_insights.scolombo.visitor.model.entity.Visitor;
 import com.geno_insights.scolombo.visitor.repository.VisitorRepository;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -12,12 +17,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.mock.web.MockMultipartFile;
-
-import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class VisitorServiceTest {
@@ -52,9 +51,7 @@ class VisitorServiceTest {
     void findByDni_NotFound_ThrowsException() {
         when(visitorRepository.findByDni("99999999")).thenReturn(Optional.empty());
 
-        RuntimeException ex = assertThrows(RuntimeException.class, () ->
-                visitorService.findByDni("99999999")
-        );
+        RuntimeException ex = assertThrows(RuntimeException.class, () -> visitorService.findByDni("99999999"));
         assertEquals("Visitor not found", ex.getMessage());
     }
 

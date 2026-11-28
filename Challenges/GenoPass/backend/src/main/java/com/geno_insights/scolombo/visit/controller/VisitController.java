@@ -3,6 +3,7 @@ package com.geno_insights.scolombo.visit.controller;
 import com.geno_insights.scolombo.visit.model.entity.Visit;
 import com.geno_insights.scolombo.visit.service.VisitService;
 import com.geno_insights.scolombo.visitor.model.entity.Sector;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,8 +18,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/visit")
 @RequiredArgsConstructor
@@ -27,12 +26,10 @@ public class VisitController {
     private final Logger logger = LoggerFactory.getLogger(VisitController.class);
 
     @PostMapping
-    public Visit registerEntry(
-            @RequestParam String dni,
-            @RequestParam Sector sector
-    ) {
+    public Visit registerEntry(@RequestParam String dni, @RequestParam Sector sector) {
         return visitService.registerEntry(dni, sector);
     }
+
     @PutMapping("/exit/{qrToken}")
     public Visit registerExit(@PathVariable String qrToken) {
         return visitService.registerExit(qrToken);
@@ -42,6 +39,7 @@ public class VisitController {
     public Visit getCredential(@PathVariable String qrToken) {
         return visitService.getCredential(qrToken);
     }
+
     @GetMapping("/credential/active/{dni}")
     public Visit getActiveCredentialByDni(@PathVariable String dni) {
         Visit visit = visitService.getActiveCredentialByDni(dni);
@@ -64,14 +62,9 @@ public class VisitController {
         byte[] file = visitService.exportVisitHistory();
 
         return ResponseEntity.ok()
-                .header(
-                        HttpHeaders.CONTENT_DISPOSITION,
-                        "attachment; filename=visit-history.xlsx"
-                )
-                .contentType(MediaType.parseMediaType(
-                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                ))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=visit-history.xlsx")
+                .contentType(
+                        MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
                 .body(file);
     }
-
 }

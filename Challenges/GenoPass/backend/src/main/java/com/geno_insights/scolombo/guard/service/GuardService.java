@@ -14,18 +14,14 @@ public class GuardService {
 
     private final GuardRepository guardRepository;
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-    private static final Logger logger =
-            LoggerFactory.getLogger(GuardService.class);
+    private static final Logger logger = LoggerFactory.getLogger(GuardService.class);
 
     public String login(String username, String pin) {
-        Guard guard = guardRepository.findByUserName(username)
-                .orElseThrow(() -> new RuntimeException("Guard not found"));
-        logger.info("Guard logged in: {} && {}", guard.getUserName(), guard.getHashedPin());
-        logger.info("Pin: {}", encoder.encode("admin"));
+        Guard guard = guardRepository.findByUserName(username).orElseThrow(InvalidCredentialsException::new);
         if (!encoder.matches(pin, guard.getHashedPin())) {
-            throw new RuntimeException("Invalid pin");
+            throw new InvalidCredentialsException();
         }
-
+        logger.info("Guard logged in: {}", guard.getUserName());
         return "Login successful";
     }
 

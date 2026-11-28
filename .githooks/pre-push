@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+# Runs each project's tests with its coverage gate when the pushed commits touch it.
+set -e
+ROOT="$(git rev-parse --show-toplevel)"
+UPSTREAM="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo origin/main)"
+CHANGED="$(git diff --name-only "$UPSTREAM"...HEAD 2>/dev/null || git diff --name-only HEAD~1...HEAD)"
+
+if echo "$CHANGED" | grep -q '^Challenges/GenoPass/backend/'; then
+  echo "pre-push: GenoPass backend (tests + JaCoCo >= 80%)"
+  (cd "$ROOT/Challenges/GenoPass/backend" && ./gradlew --quiet check)
+fi
+
+if echo "$CHANGED" | grep -q '^Challenges/GenoPass/frontend/'; then
+  echo "pre-push: GenoPass frontend (tests + coverage >= 80%, build)"
+  (cd "$ROOT/Challenges/GenoPass/frontend" && npm run --silent test:coverage && npm run --silent build)
+fi

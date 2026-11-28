@@ -1,15 +1,14 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { APP_CONFIG } from "../constants/config";
 import { ROUTES } from "../constants/routes";
 import { IconShield, IconUser, IconLogout } from "./Icons";
+import { clearGuardSession } from "../utils/session";
 
 export default function Navbar() {
     const navigate = useNavigate();
     const location = useLocation();
 
     function logout() {
-        localStorage.removeItem(APP_CONFIG.STORAGE_KEYS.GUARD_LOGGED);
-        localStorage.removeItem(APP_CONFIG.STORAGE_KEYS.GUARD_USER);
+        clearGuardSession();
         navigate(ROUTES.LOGIN);
     }
 

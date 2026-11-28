@@ -15,6 +15,9 @@ export default function VisitorPage() {
     const [visit, setVisit] = useState(null);
     const [credentialOpen, setCredentialOpen] = useState(false);
     const [loading, setLoading] = useState(false);
+    // Separate from `loading`: the DNI check runs on blur, and disabling the
+    // action buttons there swallowed the click that caused the blur.
+    const [checking, setChecking] = useState(false);
     const [feedback, setFeedback] = useState({ message: "", type: "" });
     const [visitorPreview, setVisitorPreview] = useState(null);
 
@@ -29,15 +32,18 @@ export default function VisitorPage() {
         }
 
         try {
-            setLoading(true);
+            setChecking(true);
             const res = await findVisitorByDni(dni.trim());
             setVisitorPreview(res.data);
             showFeedback(`Hola ${res.data.fullName}, seleccione su sector de destino`, "success");
-        } catch (err) {
+        } catch {
             setVisitorPreview(null);
-            showFeedback("DNI no registrado. Por favor acérquese al puesto de guardia para su registro inicial.", "error");
+            showFeedback(
+                "DNI no registrado. Por favor acérquese al puesto de guardia para su registro inicial.",
+                "error",
+            );
         } finally {
-            setLoading(false);
+            setChecking(false);
         }
     }
 
@@ -54,7 +60,11 @@ export default function VisitorPage() {
             setCredentialOpen(true);
             showFeedback("Pase de acceso generado correctamente", "success");
         } catch (err) {
-            showFeedback(err.message || "No se pudo generar el QR de ingreso. Verifique si ya tiene una visita activa.", "error");
+            showFeedback(
+                err.message ||
+                    "No se pudo generar el QR de ingreso. Verifique si ya tiene una visita activa.",
+                "error",
+            );
         } finally {
             setLoading(false);
         }
@@ -72,7 +82,7 @@ export default function VisitorPage() {
             setVisit(response.data);
             setCredentialOpen(true);
             showFeedback("Credencial activa encontrada", "success");
-        } catch (err) {
+        } catch {
             showFeedback("No posee ninguna credencial activa en este momento", "info");
         } finally {
             setLoading(false);
@@ -89,13 +99,13 @@ export default function VisitorPage() {
                         <IconTicket size={28} />
                     </div>
                     <h2 className="kiosk-title">Portal de Autogestión</h2>
-                    <p className="kiosk-subtitle">Emisión de credencial digital y consulta de pases de acceso</p>
+                    <p className="kiosk-subtitle">
+                        Emisión de credencial digital y consulta de pases de acceso
+                    </p>
                 </div>
 
                 {feedback.message && (
-                    <div className={`feedback-banner ${feedback.type}`}>
-                        {feedback.message}
-                    </div>
+                    <div className={`feedback-banner ${feedback.type}`}>{feedback.message}</div>
                 )}
 
                 <div className="form-group">
@@ -114,7 +124,7 @@ export default function VisitorPage() {
                             type="button"
                             className="btn-inline-search"
                             onClick={checkVisitorRegistration}
-                            disabled={loading}
+                            disabled={loading || checking}
                         >
                             <IconSearch size={14} className="inline-icon" />
                             <span>Verificar</span>

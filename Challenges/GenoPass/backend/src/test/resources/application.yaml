@@ -18,3 +18,11 @@ supabase:
   url: https://mock-supabase.co
   service-key: mock-service-key
   bucket: mock-bucket
+
+cors:
+  allowed-origins: http://localhost:5173
+
+demo:
+  guard:
+    username: ""
+    pin: ""

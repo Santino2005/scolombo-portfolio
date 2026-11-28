@@ -15,18 +15,12 @@ public class GuardController {
     private final GuardService guardService;
 
     @PostMapping("/login")
-    public String login(
-            @RequestParam String username,
-            @RequestParam String pin
-    ) {
+    public String login(@RequestParam String username, @RequestParam String pin) {
         return guardService.login(username, pin);
     }
 
     @PostMapping("/register")
-    public String register(
-            @RequestParam String username,
-            @RequestParam String pin
-    ) {
+    public String register(@RequestParam String username, @RequestParam String pin) {
         guardService.register(username, pin);
         return "Guard registered successfully";
     }

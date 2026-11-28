@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+# Runs each project's fast checks only when that project has staged changes.
+set -e
+ROOT="$(git rev-parse --show-toplevel)"
+STAGED="$(git diff --cached --name-only --diff-filter=ACMR)"
+
+if echo "$STAGED" | grep -q '^Challenges/GenoPass/backend/'; then
+  echo "pre-commit: GenoPass backend (spotless, checkstyle)"
+  (cd "$ROOT/Challenges/GenoPass/backend" && ./gradlew --quiet spotlessCheck checkstyleMain checkstyleTest)
+fi
+
+if echo "$STAGED" | grep -q '^Challenges/GenoPass/frontend/'; then
+  echo "pre-commit: GenoPass frontend (prettier, eslint)"
+  (cd "$ROOT/Challenges/GenoPass/frontend" && npm run --silent format:check && npm run --silent lint)
+fi

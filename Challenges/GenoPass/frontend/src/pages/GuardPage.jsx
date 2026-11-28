@@ -142,7 +142,10 @@ export default function GuardPage() {
             showFeedback("Pase de ingreso generado", "success");
             await loadDashboard();
         } catch (err) {
-            showFeedback(err.message || "Error al generar credencial. Verifique que el visitante esté registrado.", "error");
+            showFeedback(
+                err.message || "Error al generar credencial. Verifique que el visitante esté registrado.",
+                "error",
+            );
         } finally {
             setLoading(false);
         }
@@ -161,7 +164,7 @@ export default function GuardPage() {
             link.remove();
             window.URL.revokeObjectURL(url);
             showFeedback("Excel descargado correctamente", "success");
-        } catch (err) {
+        } catch {
             showFeedback("No se pudo exportar el historial", "error");
         }
     }
@@ -236,7 +239,12 @@ export default function GuardPage() {
                     </div>
                 </div>
 
-                <div className="metric-card action-metric-card" onClick={downloadExcel} role="button" tabIndex={0}>
+                <div
+                    className="metric-card action-metric-card"
+                    onClick={downloadExcel}
+                    role="button"
+                    tabIndex={0}
+                >
                     <div className="metric-icon-wrap orange">
                         <IconDownload size={20} />
                     </div>
@@ -247,11 +255,7 @@ export default function GuardPage() {
                 </div>
             </section>
 
-            {feedback.message && (
-                <div className={`feedback-banner ${feedback.type}`}>
-                    {feedback.message}
-                </div>
-            )}
+            {feedback.message && <div className={`feedback-banner ${feedback.type}`}>{feedback.message}</div>}
 
             {/* Main Command Center Grid */}
             <div className="command-center-layout">
@@ -307,10 +311,7 @@ export default function GuardPage() {
 
                     <div className="form-group">
                         <label className="field-label">Sector a Visitar</label>
-                        <select
-                            value={form.sector}
-                            onChange={(e) => updateField("sector", e.target.value)}
-                        >
+                        <select value={form.sector} onChange={(e) => updateField("sector", e.target.value)}>
                             {SECTORS.map((s) => (
                                 <option key={s.id} value={s.id}>
                                     {s.name}
@@ -384,7 +385,9 @@ export default function GuardPage() {
                                 <IconTable size={18} className="panel-title-icon-svg" />
                                 <h2 className="panel-title">Registro de Visitas en Vivo</h2>
                             </div>
-                            <p className="panel-subtitle">Historial de entradas y salidas registradas en el edificio</p>
+                            <p className="panel-subtitle">
+                                Historial de entradas y salidas registradas en el edificio
+                            </p>
                         </div>
 
                         <div className="table-search-box">
@@ -421,23 +424,34 @@ export default function GuardPage() {
                                 <tbody>
                                     {filteredHistory.slice(0, 15).map((item) => {
                                         const isInside = !item.exitTime;
-                                        const secConfig = SECTORS.find((s) => s.id === item.sector) || { badgeClass: "badge-cyan" };
+                                        const secConfig = SECTORS.find((s) => s.id === item.sector) || {
+                                            badgeClass: "badge-cyan",
+                                        };
 
                                         return (
-                                            <tr key={item.id || item.qrToken} className={isInside ? "row-active-visit" : ""}>
+                                            <tr
+                                                key={item.id || item.qrToken}
+                                                className={isInside ? "row-active-visit" : ""}
+                                            >
                                                 <td className="cell-date">{formatDate(item.entryTime)}</td>
                                                 <td className="cell-time">{formatTime(item.entryTime)}</td>
                                                 <td className="cell-time">{formatTime(item.exitTime)}</td>
                                                 <td className="cell-dni">{item.visitor?.dni || "-"}</td>
                                                 <td className="cell-name">{item.visitor?.fullName || "-"}</td>
-                                                <td className="cell-company">{item.visitor?.company || "-"}</td>
+                                                <td className="cell-company">
+                                                    {item.visitor?.company || "-"}
+                                                </td>
                                                 <td>
-                                                    <span className={`table-sector-badge ${secConfig.badgeClass}`}>
+                                                    <span
+                                                        className={`table-sector-badge ${secConfig.badgeClass}`}
+                                                    >
                                                         {item.sector || "-"}
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <span className={`status-pill ${isInside ? "active" : "finished"}`}>
+                                                    <span
+                                                        className={`status-pill ${isInside ? "active" : "finished"}`}
+                                                    >
                                                         {isInside && <span className="status-dot-pulse" />}
                                                         {isInside ? "Activo" : "Finalizado"}
                                                     </span>

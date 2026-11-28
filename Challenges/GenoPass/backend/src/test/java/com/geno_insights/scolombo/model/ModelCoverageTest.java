@@ -1,17 +1,15 @@
 package com.geno_insights.scolombo.model;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import com.geno_insights.scolombo.guard.model.entity.Guard;
 import com.geno_insights.scolombo.visit.model.entity.Visit;
 import com.geno_insights.scolombo.visitor.model.dto.CreateVisitorDto;
 import com.geno_insights.scolombo.visitor.model.entity.Sector;
 import com.geno_insights.scolombo.visitor.model.entity.Visitor;
+import java.time.LocalDateTime;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockMultipartFile;
-
-import java.time.LocalDateTime;
-import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class ModelCoverageTest {
 

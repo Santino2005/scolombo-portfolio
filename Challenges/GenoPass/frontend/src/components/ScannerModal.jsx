@@ -5,8 +5,16 @@ import { IconClose } from "./Icons";
 
 export default function ScannerModal({ onClose }) {
     const scannedRef = useRef(false);
-    const [statusMessage, setStatusMessage] = useState({ text: "Apunta la cámara al código QR de la credencial", type: "info" });
-    const [processing, setProcessing] = useState(false);
+    const [statusMessage, setStatusMessage] = useState({
+        text: "Apunta la cámara al código QR de la credencial",
+        type: "info",
+    });
+    // Keep the latest onClose without re-creating the scanner on every parent render.
+    const onCloseRef = useRef(onClose);
+
+    useEffect(() => {
+        onCloseRef.current = onClose;
+    }, [onClose]);
 
     useEffect(() => {
         const scanner = new Html5QrcodeScanner(
@@ -20,15 +28,14 @@ export default function ScannerModal({ onClose }) {
                 rememberLastUsedCamera: true,
                 showTorchButtonIfSupported: true,
             },
-            false
+            false,
         );
 
         scanner.render(
             async (decodedText) => {
-                if (scannedRef.current || processing) return;
+                if (scannedRef.current) return;
 
                 scannedRef.current = true;
-                setProcessing(true);
                 setStatusMessage({ text: "Procesando salida...", type: "info" });
 
                 try {
@@ -36,7 +43,7 @@ export default function ScannerModal({ onClose }) {
                     setStatusMessage({ text: "Salida registrada exitosamente", type: "success" });
                     setTimeout(async () => {
                         await scanner.clear();
-                        onClose();
+                        onCloseRef.current();
                     }, 1200);
                 } catch (err) {
                     setStatusMessage({
@@ -45,20 +52,22 @@ export default function ScannerModal({ onClose }) {
                     });
                     setTimeout(() => {
                         scannedRef.current = false;
-                        setProcessing(false);
-                        setStatusMessage({ text: "Apunta la cámara al código QR de la credencial", type: "info" });
+                        setStatusMessage({
+                            text: "Apunta la cámara al código QR de la credencial",
+                            type: "info",
+                        });
                     }, 2500);
                 }
             },
             () => {
                 // Ignore scanning cycle frame errors
-            }
+            },
         );
 
         return () => {
             scanner.clear().catch(() => {});
         };
-    }, [onClose]);
+    }, []);
 
     return (
         <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
@@ -71,9 +80,7 @@ export default function ScannerModal({ onClose }) {
                 </div>
 
                 <div className="modal-body">
-                    <div className={`scanner-status-banner ${statusMessage.type}`}>
-                        {statusMessage.text}
-                    </div>
+                    <div className={`scanner-status-banner ${statusMessage.type}`}>{statusMessage.text}</div>
 
                     <div className="scanner-viewport-box">
                         <div id="qr-reader-modal" className="qr-reader-canvas" />

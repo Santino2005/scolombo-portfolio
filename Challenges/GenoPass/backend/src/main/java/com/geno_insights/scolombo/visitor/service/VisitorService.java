@@ -15,15 +15,16 @@ public class VisitorService {
     private final SupabaseStorageService storageService;
 
     public Visitor findByDni(String dni) {
-        return visitorRepository.findByDni(dni)
-                .orElseThrow(() -> new RuntimeException("Visitor not found"));
+        return visitorRepository.findByDni(dni).orElseThrow(() -> new RuntimeException("Visitor not found"));
     }
 
     public Visitor registerVisitor(CreateVisitorDto visitor) {
         String photoUrl = storageService.uploadVisitorPhoto(visitor.photo());
-        Visitor visitorToRegister = new Visitor(visitor.dni(), visitor.fullName(), visitor.company(), visitor.sector(),photoUrl);
+        Visitor visitorToRegister =
+                new Visitor(visitor.dni(), visitor.fullName(), visitor.company(), visitor.sector(), photoUrl);
         return visitorRepository.save(visitorToRegister);
     }
+
     public long countVisitors() {
         return visitorRepository.count();
     }

@@ -1,17 +1,22 @@
 package com.geno_insights.scolombo.config;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
 import com.geno_insights.scolombo.guard.model.entity.Guard;
 import com.geno_insights.scolombo.guard.repository.GuardRepository;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import java.util.Optional;
-
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 @ExtendWith(MockitoExtension.class)
 class DataInitializerTest {
@@ -19,24 +24,34 @@ class DataInitializerTest {
     @Mock
     private GuardRepository guardRepository;
 
-    @InjectMocks
-    private DataInitializer dataInitializer;
-
     @Test
-    void run_WhenAdminDoesNotExist_SeedsAdmin() {
-        when(guardRepository.findByUserName("admin")).thenReturn(Optional.empty());
+    void run_WithDemoCredentialsAndNoGuard_SeedsTheConfiguredGuard() {
+        DataInitializer initializer = new DataInitializer(guardRepository, "demo", "4321");
+        when(guardRepository.findByUserName("demo")).thenReturn(Optional.empty());
 
-        dataInitializer.run();
+        initializer.run();
 
-        verify(guardRepository).save(any(Guard.class));
+        ArgumentCaptor<Guard> saved = ArgumentCaptor.forClass(Guard.class);
+        verify(guardRepository).save(saved.capture());
+        assertEquals("demo", saved.getValue().getUserName());
+        assertTrue(new BCryptPasswordEncoder().matches("4321", saved.getValue().getHashedPin()));
     }
 
     @Test
-    void run_WhenAdminAlreadyExists_DoesNotSeed() {
-        when(guardRepository.findByUserName("admin")).thenReturn(Optional.of(new Guard()));
+    void run_WhenDemoGuardAlreadyExists_DoesNotSeed() {
+        DataInitializer initializer = new DataInitializer(guardRepository, "demo", "4321");
+        when(guardRepository.findByUserName("demo")).thenReturn(Optional.of(new Guard()));
 
-        dataInitializer.run();
+        initializer.run();
 
         verify(guardRepository, never()).save(any(Guard.class));
+    }
+
+    @Test
+    void run_WithoutDemoCredentials_SeedsNothing() {
+        new DataInitializer(guardRepository, "", "").run();
+        new DataInitializer(guardRepository, "demo", " ").run();
+
+        verifyNoInteractions(guardRepository);
     }
 }

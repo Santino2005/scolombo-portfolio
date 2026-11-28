@@ -1,5 +1,12 @@
 package com.geno_insights.scolombo.visitor.controller;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
 import com.geno_insights.scolombo.visitor.model.dto.CreateVisitorDto;
 import com.geno_insights.scolombo.visitor.model.entity.Sector;
 import com.geno_insights.scolombo.visitor.model.entity.Visitor;
@@ -13,13 +20,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @ExtendWith(MockitoExtension.class)
 class VisitorControllerTest {
@@ -39,7 +39,8 @@ class VisitorControllerTest {
 
     @Test
     void findByDni_Success() throws Exception {
-        Visitor visitor = new Visitor("40123456", "Juan Perez", "Tech Corp", Sector.Operaciones, "https://photo.url/1.jpg");
+        Visitor visitor =
+                new Visitor("40123456", "Juan Perez", "Tech Corp", Sector.Operaciones, "https://photo.url/1.jpg");
         when(visitorService.findByDni("40123456")).thenReturn(visitor);
 
         mockMvc.perform(get("/visitor/40123456"))
@@ -51,7 +52,8 @@ class VisitorControllerTest {
     @Test
     void registerVisitor_Success() throws Exception {
         MockMultipartFile photo = new MockMultipartFile("photo", "selfie.jpg", "image/jpeg", "content".getBytes());
-        Visitor visitor = new Visitor("40123456", "Juan Perez", "Tech Corp", Sector.Operaciones, "https://photo.url/1.jpg");
+        Visitor visitor =
+                new Visitor("40123456", "Juan Perez", "Tech Corp", Sector.Operaciones, "https://photo.url/1.jpg");
 
         when(visitorService.registerVisitor(any(CreateVisitorDto.class))).thenReturn(visitor);
 

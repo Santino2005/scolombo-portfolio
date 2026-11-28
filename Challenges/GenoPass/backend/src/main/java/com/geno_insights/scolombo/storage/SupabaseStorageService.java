@@ -1,28 +1,39 @@
 package com.geno_insights.scolombo.storage;
 
+import java.io.IOException;
+import java.util.Objects;
+import java.util.UUID;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
-import java.util.Objects;
-import java.util.UUID;
-
 @Service
 public class SupabaseStorageService {
 
-    @Value("${supabase.url}")
-    private String supabaseUrl;
+    private final RestClient restClient;
+    private final String supabaseUrl;
+    private final String serviceKey;
+    private final String bucket;
 
-    @Value("${supabase.service-key}")
-    private String serviceKey;
+    @Autowired
+    public SupabaseStorageService(
+            ObjectProvider<RestClient.Builder> restClientBuilders,
+            @Value("${supabase.url}") String supabaseUrl,
+            @Value("${supabase.service-key}") String serviceKey,
+            @Value("${supabase.bucket}") String bucket) {
+        this(restClientBuilders.getIfAvailable(RestClient::builder), supabaseUrl, serviceKey, bucket);
+    }
 
-    @Value("${supabase.bucket}")
-    private String bucket;
-
-    private final RestClient restClient = RestClient.create();
+    SupabaseStorageService(RestClient.Builder restClientBuilder, String supabaseUrl, String serviceKey, String bucket) {
+        this.restClient = restClientBuilder.build();
+        this.supabaseUrl = supabaseUrl;
+        this.serviceKey = serviceKey;
+        this.bucket = bucket;
+    }
 
     public String uploadVisitorPhoto(MultipartFile photo) {
         validatePhoto(photo);
@@ -32,10 +43,17 @@ public class SupabaseStorageService {
         String uploadUrl = supabaseUrl + "/storage/v1/object/" + bucket + "/" + path;
 
         try {
-            restClient.post()
+            restClient
+                    .post()
                     .uri(uploadUrl)
-                    .header("apikey", serviceKey)
-                    .header("Authorization", "Bearer " + serviceKey)
+                    .headers(headers -> {
+                        headers.set("apikey", serviceKey);
+                        // Legacy service_role keys are JWTs and also go as a bearer token; the new sb_secret_ keys
+                        // are not JWTs and Supabase rejects them on the Authorization header.
+                        if (serviceKey.startsWith("eyJ")) {
+                            headers.setBearerAuth(serviceKey);
+                        }
+                    })
                     .contentType(MediaType.parseMediaType(Objects.requireNonNull(photo.getContentType())))
                     .body(photo.getBytes())
                     .retrieve()

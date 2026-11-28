@@ -1,11 +1,19 @@
 package com.geno_insights.scolombo.visit.service;
 
-import com.geno_insights.scolombo.guard.service.GuardService;
+import static org.apache.catalina.manager.StatusTransformer.formatTime;
+import static org.apache.tomcat.util.http.FastHttpDateFormat.formatDate;
+
 import com.geno_insights.scolombo.visit.model.entity.Visit;
 import com.geno_insights.scolombo.visit.repository.VisitRepository;
 import com.geno_insights.scolombo.visitor.model.entity.Sector;
 import com.geno_insights.scolombo.visitor.model.entity.Visitor;
 import com.geno_insights.scolombo.visitor.service.VisitorService;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -15,34 +23,19 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.List;
-import java.util.UUID;
-
-import static org.apache.catalina.manager.StatusTransformer.formatTime;
-import static org.apache.tomcat.util.http.FastHttpDateFormat.formatDate;
-
 @Service
 @RequiredArgsConstructor
 public class VisitService {
     private final VisitRepository visitRepository;
     private final VisitorService visitorService;
-    private static final Logger logger =
-            LoggerFactory.getLogger(VisitService.class);
+    private static final Logger logger = LoggerFactory.getLogger(VisitService.class);
 
-    public Visit registerEntry(
-            String dni,
-            Sector sector
-    ) {
+    public Visit registerEntry(String dni, Sector sector) {
 
         Visitor visitor = visitorService.findByDni(dni);
-        visitRepository.findByVisitorAndExitTimeIsNull(visitor)
-                .ifPresent(activeVisit -> {
-                    throw new RuntimeException("Visitor already inside");
-                });
+        visitRepository.findByVisitorAndExitTimeIsNull(visitor).ifPresent(activeVisit -> {
+            throw new RuntimeException("Visitor already inside");
+        });
         Visit visit = new Visit();
         visit.setVisitor(visitor);
         visit.setSector(sector);
@@ -53,8 +46,7 @@ public class VisitService {
     }
 
     public Visit registerExit(String qrToken) {
-        Visit visit = visitRepository.findByQrToken(qrToken)
-                .orElseThrow(() -> new RuntimeException("Visit not found"));
+        Visit visit = visitRepository.findByQrToken(qrToken).orElseThrow(() -> new RuntimeException("Visit not found"));
 
         if (visit.getExitTime() != null) {
             throw new RuntimeException("Visit already closed");
@@ -66,8 +58,7 @@ public class VisitService {
     }
 
     public Visit getCredential(String qrToken) {
-        return visitRepository.findByQrToken(qrToken)
-                .orElseThrow(() -> new RuntimeException("Visit not found"));
+        return visitRepository.findByQrToken(qrToken).orElseThrow(() -> new RuntimeException("Visit not found"));
     }
 
     public List<Visit> getTodayVisits() {
@@ -82,7 +73,8 @@ public class VisitService {
     }
 
     public Visit getActiveCredentialByDni(String dni) {
-        return visitRepository.findByVisitorDniAndExitTimeIsNull(dni)
+        return visitRepository
+                .findByVisitorDniAndExitTimeIsNull(dni)
                 .orElseThrow(() -> new RuntimeException("No hay visita activa para este DNI"));
     }
 
@@ -90,7 +82,7 @@ public class VisitService {
         List<Visit> visits = visitRepository.findAll();
 
         try (Workbook workbook = new XSSFWorkbook();
-             ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
+                ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
 
             Sheet sheet = workbook.createSheet("Historial");
 
@@ -117,9 +109,7 @@ public class VisitService {
                 row.createCell(4).setCellValue(visit.getVisitor().getFullName());
                 row.createCell(5).setCellValue(visit.getVisitor().getCompany());
                 row.createCell(6).setCellValue(visit.getSector().name());
-                row.createCell(7).setCellValue(
-                        visit.getExitTime() == null ? "Activo" : "Finalizado"
-                );
+                row.createCell(7).setCellValue(visit.getExitTime() == null ? "Activo" : "Finalizado");
 
                 rowIndex++;
             }
@@ -135,6 +125,7 @@ public class VisitService {
             throw new RuntimeException("Could not export visit history", exception);
         }
     }
+
     private String formatDate(LocalDateTime dateTime) {
         if (dateTime == null) {
             return "-";
@@ -150,5 +141,4 @@ public class VisitService {
 
         return dateTime.format(DateTimeFormatter.ofPattern("HH:mm"));
     }
-
 }

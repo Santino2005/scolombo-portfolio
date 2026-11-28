@@ -6,8 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class ScolomboApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(ScolomboApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(ScolomboApplication.class, args);
+    }
 }

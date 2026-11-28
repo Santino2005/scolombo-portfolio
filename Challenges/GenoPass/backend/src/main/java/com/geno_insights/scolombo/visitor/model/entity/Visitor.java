@@ -8,10 +8,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.util.UUID;
 import lombok.Getter;
 import lombok.Setter;
-
-import java.util.UUID;
 
 @Entity
 @Table(name = "visitors")
@@ -43,7 +42,7 @@ public class Visitor {
     @Column(nullable = false)
     private String photoUrl;
 
-    public Visitor(String dni, String fullName, String company, Sector sector,String photoUrl) {
+    public Visitor(String dni, String fullName, String company, Sector sector, String photoUrl) {
         this.dni = dni;
         this.fullName = fullName;
         this.company = company;
@@ -51,7 +50,5 @@ public class Visitor {
         this.photoUrl = photoUrl;
     }
 
-    public Visitor() {
-
-    }
+    public Visitor() {}
 }

@@ -4,6 +4,7 @@ import { IconCamera, IconZap, IconRefresh, IconCheck } from "./Icons";
 export default function CameraCapture({ onCapture }) {
     const videoRef = useRef(null);
     const streamRef = useRef(null);
+    const previewRef = useRef(null);
     const [started, setStarted] = useState(false);
     const [preview, setPreview] = useState(null);
     const [error, setError] = useState("");
@@ -17,9 +18,6 @@ export default function CameraCapture({ onCapture }) {
             });
 
             streamRef.current = stream;
-            if (videoRef.current) {
-                videoRef.current.srcObject = stream;
-            }
             setStarted(true);
         } catch (err) {
             console.error("Camera access error:", err);
@@ -50,12 +48,13 @@ export default function CameraCapture({ onCapture }) {
                 if (!blob) return;
                 const file = new File([blob], `visitor-${Date.now()}.jpg`, { type: "image/jpeg" });
                 const previewUrl = URL.createObjectURL(file);
+                previewRef.current = previewUrl;
                 setPreview(previewUrl);
                 onCapture(file);
                 stopCamera();
             },
             "image/jpeg",
-            0.88
+            0.88,
         );
     }
 
@@ -63,16 +62,25 @@ export default function CameraCapture({ onCapture }) {
         if (preview) {
             URL.revokeObjectURL(preview);
         }
+        previewRef.current = null;
         setPreview(null);
         onCapture(null);
         await startCamera();
     }
 
+    // Attach the stream once the <video> is mounted: after "Tomar Otra Foto" the
+    // element only appears on the render that follows startCamera().
+    useEffect(() => {
+        if (started && videoRef.current && streamRef.current) {
+            videoRef.current.srcObject = streamRef.current;
+        }
+    }, [started]);
+
     useEffect(() => {
         return () => {
-            stopCamera();
-            if (preview) {
-                URL.revokeObjectURL(preview);
+            streamRef.current?.getTracks().forEach((track) => track.stop());
+            if (previewRef.current) {
+                URL.revokeObjectURL(previewRef.current);
             }
         };
     }, []);
@@ -82,7 +90,11 @@ export default function CameraCapture({ onCapture }) {
             <div className="camera-viewport-container">
                 {preview ? (
                     <div className="camera-preview-wrapper">
-                        <img src={preview} alt="Foto capturada del visitante" className="camera-preview-img" />
+                        <img
+                            src={preview}
+                            alt="Foto capturada del visitante"
+                            className="camera-preview-img"
+                        />
                         <span className="camera-badge-success">
                             <IconCheck size={12} className="inline-icon" />
                             <span>Foto capturada</span>
@@ -90,7 +102,13 @@ export default function CameraCapture({ onCapture }) {
                     </div>
                 ) : (
                     <div className="camera-live-wrapper">
-                        <video ref={videoRef} autoPlay playsInline muted className={`camera-video ${started ? "active" : "inactive"}`} />
+                        <video
+                            ref={videoRef}
+                            autoPlay
+                            playsInline
+                            muted
+                            className={`camera-video ${started ? "active" : "inactive"}`}
+                        />
                         {!started && !error && (
                             <div className="camera-placeholder">
                                 <span className="camera-placeholder-icon">
