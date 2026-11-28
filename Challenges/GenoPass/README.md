@@ -7,9 +7,6 @@
 
 ## Deployments
 - **Web:** [https://genopasspro.vercel.app](https://genopasspro.vercel.app)
-- **API:** [https://sparkling-fulfillment-production-89e4.up.railway.app](https://sparkling-fulfillment-production-89e4.up.railway.app)
-- **Storage:** [https://ztkizwgdqgqhofafpjde.supabase.co](https://ztkizwgdqgqhofafpjde.supabase.co)
-
 ---
 
 ## Español
