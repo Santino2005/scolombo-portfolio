@@ -1,0 +1,50 @@
+{
+  "scene": "synthetic, 1 px = 1 mm on the table, tilted-camera perspective + blur + noise",
+  "markers": [
+    {
+      "id": 7,
+      "true_mm": [
+        320.0,
+        180.0
+      ],
+      "estimated_mm": [
+        315.9,
+        176.9
+      ],
+      "error_mm": 5.15,
+      "true_deg": 30.0,
+      "estimated_deg": 30.0,
+      "error_deg": 0.02
+    },
+    {
+      "id": 23,
+      "true_mm": [
+        -260.0,
+        210.0
+      ],
+      "estimated_mm": [
+        -261.7,
+        213.3
+      ],
+      "error_mm": 3.72,
+      "true_deg": -45.0,
+      "estimated_deg": -45.3,
+      "error_deg": 0.25
+    },
+    {
+      "id": 12,
+      "true_mm": [
+        180.0,
+        -250.0
+      ],
+      "estimated_mm": [
+        180.1,
+        -252.6
+      ],
+      "error_mm": 2.63,
+      "true_deg": 120.0,
+      "estimated_deg": 119.9,
+      "error_deg": 0.06
+    }
+  ]
+}
