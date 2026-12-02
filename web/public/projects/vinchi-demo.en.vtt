@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Simulated wallet on Midnight: left, what you see; right, what the public ledger sees.
+
+2
+00:00:03.000 --> 00:00:09.000
+Deposit 1,000 USDC for 60 days: the yield is paid upfront.
+
+3
+00:00:09.000 --> 00:00:12.000
+Signing in Lace and generating the zero-knowledge proof.
+
+4
+00:00:12.000 --> 00:00:15.000
+Batch #3 received; the ledger only gets an encrypted commitment.
+
+5
+00:00:15.000 --> 00:00:21.000
+Private payment of 200 to cafe.midnight, taken from the oldest batch.
+
+6
+00:00:21.000 --> 00:00:27.000
+Payment done: amount and recipient stay off the public ledger.
+
+7
+00:00:27.000 --> 00:00:33.000
+Fast-forward 15 days: the keeper matures batch #1 into mUSDv.
+
+8
+00:00:33.000 --> 00:00:40.800
+Withdraw 500 USDC back to the wallet.

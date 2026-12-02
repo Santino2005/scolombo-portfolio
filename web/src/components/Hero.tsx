@@ -3,8 +3,10 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, FileText, ArrowRight } from "lucide-react";
+import { useT } from "@/i18n/LanguageProvider";
 
 export default function Hero() {
+  const t = useT().hero;
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -30,7 +32,7 @@ export default function Hero() {
         {/* Print-only Header for CV */}
         <div className="hidden print-only text-left mb-6">
           <h1 className="print-title font-sans">Colombo Santino</h1>
-          <p className="print-subtitle font-sans mt-1">Full-Stack Developer | 4th Year Computer Engineering Student</p>
+          <p className="print-subtitle font-sans mt-1">{t.printSubtitle}</p>
           <div className="flex flex-wrap gap-4 mt-2 text-sm text-muted">
             <span>Pilar, Buenos Aires, Argentina</span>
             <span>•</span>
@@ -56,7 +58,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary border border-primary/20 rounded-full text-xs font-semibold uppercase tracking-wider"
           >
             <span className="w-1.5 h-1.5 bg-primary rounded-full animate-ping" />
-            Available for New Opportunities
+            {t.badge}
           </motion.div>
 
           {/* Title */}
@@ -64,7 +66,7 @@ export default function Hero() {
             variants={itemVariants}
             className="font-sans text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-foreground"
           >
-            Hi, I'm <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">Colombo Santino</span>
+            {t.hi} <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">Colombo Santino</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -72,7 +74,7 @@ export default function Hero() {
             variants={itemVariants}
             className="font-sans text-xl sm:text-2xl md:text-3xl font-semibold text-foreground/80 max-w-2xl"
           >
-            Full-Stack Developer &amp; 4th Year Computer Engineering Student
+            {t.subtitle}
           </motion.h2>
 
           {/* Description */}
@@ -80,9 +82,10 @@ export default function Hero() {
             variants={itemVariants}
             className="font-sans text-base sm:text-lg text-muted max-w-2xl leading-relaxed"
           >
-            Passionate about software quality, robust systems architecture, and complex problem-solving.
-            Specialized in the <strong className="font-semibold text-foreground">Java/Kotlin (Spring Boot)</strong> and <strong className="font-semibold text-foreground">TypeScript/React (Next.js)</strong> ecosystems, 
-            applying engineering rigor through unit, integration, and TDD testing.
+            {t.descA} <strong className="font-semibold text-foreground">Java/Kotlin (Spring Boot)</strong> {t.and}{" "}
+            <strong className="font-semibold text-foreground">TypeScript/React (Next.js)</strong>
+            {t.descB.startsWith(",") ? "" : " "}
+            {t.descB}
           </motion.p>
 
           {/* Action Buttons */}
@@ -94,7 +97,7 @@ export default function Hero() {
               href="#contact"
               className="flex items-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-full hover:bg-primary/95 hover:shadow-md hover:shadow-primary/10 transition-all duration-300 group"
             >
-              Let's Talk
+              {t.talk}
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </a>
 
@@ -104,7 +107,7 @@ export default function Hero() {
               className="flex items-center gap-2 px-6 py-3 bg-white text-foreground font-semibold border border-border rounded-full hover:bg-black/5 hover:border-foreground/20 transition-all duration-300"
             >
               <FileText size={18} className="text-primary" />
-              Download CV
+              {t.downloadCv}
             </a>
           </motion.div>
 

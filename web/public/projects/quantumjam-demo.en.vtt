@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+QuantumJam 2026: when the H₄ chain is stretched, CCSD is off by tens of millihartree. VQE isn't.
+
+2
+00:00:03.000 --> 00:00:15.000
+Energy curve: VQE measured on a simulator against exact FCI and CCSD, distance by distance.
+
+3
+00:00:15.000 --> 00:00:21.000
+VQE beats CCSD at 7 of 7 stretched points, within chemical precision.
+
+4
+00:00:21.000 --> 00:00:30.000
+Error per distance on a log scale, against the 1.6 mHa band.
+
+5
+00:00:30.000 --> 00:00:39.000
+Every point of the curve, measured from bitstrings, never read from the simulated state.
+
+6
+00:00:39.000 --> 00:00:51.000
+The same on a real quantum computer: ibm_marrakesh, with noise mitigation.
+
+7
+00:00:51.000 --> 00:01:00.000
+The decisions that mattered and what didn't work.
+
+8
+00:01:00.000 --> 00:01:04.500
+How it was built and who built it.

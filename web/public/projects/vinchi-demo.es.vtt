@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Billetera simulada sobre Midnight: a la izquierda lo que ves vos; a la derecha, lo que ve la red.
+
+2
+00:00:03.000 --> 00:00:09.000
+Depósito de 1.000 USDC a 60 días: el rendimiento se cobra por adelantado.
+
+3
+00:00:09.000 --> 00:00:12.000
+Firma en Lace y generación de la prueba de conocimiento cero.
+
+4
+00:00:12.000 --> 00:00:15.000
+Llega el lote #3; la red solo registra un commitment cifrado.
+
+5
+00:00:15.000 --> 00:00:21.000
+Pago privado de 200 a cafe.midnight, desde el lote más viejo.
+
+6
+00:00:21.000 --> 00:00:27.000
+Pago hecho: el monto y el destinatario no quedan en la red pública.
+
+7
+00:00:27.000 --> 00:00:33.000
+Quince días después: el keeper madura el lote #1 y pasa a mUSDv.
+
+8
+00:00:33.000 --> 00:00:40.800
+Retiro de 500 USDC a la billetera.

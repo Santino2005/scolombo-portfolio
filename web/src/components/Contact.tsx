@@ -2,8 +2,10 @@
 
 import React, { useState } from "react";
 import { Mail, Phone, MapPin, Send, Github, Linkedin } from "lucide-react";
+import { useT } from "@/i18n/LanguageProvider";
 
 export default function Contact() {
+  const t = useT().contact;
   const [form, setForm] = useState({ name: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
@@ -17,10 +19,8 @@ export default function Contact() {
     setStatus("sending");
 
     const emailTo = "santinocolombo13@gmail.com";
-    const subject = encodeURIComponent(`Portfolio Contact from ${form.name}`);
-    const body = encodeURIComponent(
-      `Hello Santino,\n\nMy name is ${form.name}.\n\nMessage:\n${form.message}`
-    );
+    const subject = encodeURIComponent(t.subject(form.name));
+    const body = encodeURIComponent(t.body(form.name, form.message));
 
     // Direct Google Mail Compose URL
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailTo}&su=${subject}&body=${body}`;
@@ -37,8 +37,8 @@ export default function Contact() {
       <div className="max-w-5xl mx-auto px-6">
         {/* Section Title */}
         <div className="text-center mb-16">
-          <h2 className="font-sans text-xs font-semibold text-primary uppercase tracking-widest mb-3">Connection</h2>
-          <p className="font-sans text-3xl sm:text-4xl font-extrabold text-foreground">Contact</p>
+          <h2 className="font-sans text-xs font-semibold text-primary uppercase tracking-widest mb-3">{t.eyebrow}</h2>
+          <p className="font-sans text-3xl sm:text-4xl font-extrabold text-foreground">{t.title}</p>
           <div className="w-12 h-1 bg-primary mx-auto mt-4 rounded-full" />
         </div>
 
@@ -47,10 +47,10 @@ export default function Contact() {
           <div className="md:col-span-5 flex flex-col justify-between">
             <div className="space-y-6">
               <h3 className="font-sans text-xl font-bold text-foreground">
-                Let's work together
+                {t.heading}
               </h3>
               <p className="font-sans text-sm text-muted leading-relaxed">
-                If you are looking for someone with an analytical mindset, obsessed with software quality, and capable of designing both scalable backend services and attractive frontends, drop me a message!
+                {t.pitch}
               </p>
             </div>
 
@@ -60,7 +60,7 @@ export default function Contact() {
                   <Mail size={20} />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-muted tracking-wider uppercase">Email</p>
+                  <p className="text-xs font-semibold text-muted tracking-wider uppercase">{t.email}</p>
                   <a href="mailto:santinocolombo13@gmail.com" className="text-sm font-bold text-foreground hover:text-primary transition-colors">
                     santinocolombo13@gmail.com
                   </a>
@@ -72,7 +72,7 @@ export default function Contact() {
                   <Phone size={20} />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-muted tracking-wider uppercase">Phone</p>
+                  <p className="text-xs font-semibold text-muted tracking-wider uppercase">{t.phone}</p>
                   <a href="tel:1140997531" className="text-sm font-bold text-foreground hover:text-primary transition-colors">
                     +54 11 4099-7531
                   </a>
@@ -84,7 +84,7 @@ export default function Contact() {
                   <MapPin size={20} />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-muted tracking-wider uppercase">Location</p>
+                  <p className="text-xs font-semibold text-muted tracking-wider uppercase">{t.location}</p>
                   <p className="text-sm font-bold text-foreground">
                     Pilar, Buenos Aires, Argentina
                   </p>
@@ -120,14 +120,14 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-1.5">
                 <label htmlFor="name" className="text-xs font-bold text-foreground/80 tracking-wider uppercase">
-                  Full Name
+                  {t.name}
                 </label>
                 <input
                   type="text"
                   id="name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="John Doe"
+                  placeholder={t.namePlaceholder}
                   className="w-full px-4 py-3 bg-white border border-border/50 rounded-xl text-sm focus:outline-none focus:border-primary/40 focus:ring-1 focus:ring-primary/20 transition-all text-foreground"
                 />
               </div>
@@ -135,14 +135,14 @@ export default function Contact() {
 
               <div className="space-y-1.5">
                 <label htmlFor="message" className="text-xs font-bold text-foreground/80 tracking-wider uppercase">
-                  Message
+                  {t.message}
                 </label>
                 <textarea
                   id="message"
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   rows={4}
-                  placeholder="Hi, I'd like to talk about..."
+                  placeholder={t.messagePlaceholder}
                   className="w-full px-4 py-3 bg-white border border-border/50 rounded-xl text-sm focus:outline-none focus:border-primary/40 focus:ring-1 focus:ring-primary/20 transition-all text-foreground resize-none"
                 />
               </div>
@@ -153,10 +153,10 @@ export default function Contact() {
                 className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-primary text-white font-semibold rounded-xl hover:bg-primary/95 hover:shadow-md hover:shadow-primary/10 transition-all duration-300 disabled:opacity-50"
               >
                 {status === "sending" ? (
-                  "Sending..."
+                  t.sending
                 ) : (
                   <>
-                    Send Message
+                    {t.send}
                     <Send size={16} />
                   </>
                 )}
@@ -164,13 +164,13 @@ export default function Contact() {
 
               {status === "success" && (
                 <div className="p-3.5 bg-accent/10 border border-accent/20 text-accent text-xs font-semibold rounded-xl animate-fade-in text-center">
-                  Message sent successfully! I will get in touch soon.
+                  {t.success}
                 </div>
               )}
 
               {status === "error" && (
                 <div className="p-3.5 bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-semibold rounded-xl animate-fade-in text-center">
-                  Please fill out all fields in the form.
+                  {t.error}
                 </div>
               )}
             </form>
@@ -179,7 +179,7 @@ export default function Contact() {
 
         {/* Print-only contact details */}
         <div className="hidden print-only print-section">
-          <h2 className="text-lg font-bold uppercase tracking-wider text-primary border-b pb-1 mb-4">Contact Information</h2>
+          <h2 className="text-lg font-bold uppercase tracking-wider text-primary border-b pb-1 mb-4">{t.print}</h2>
           <div className="grid grid-cols-2 gap-4 text-sm">
             <div><strong>Email:</strong> santinocolombo13@gmail.com</div>
             <div><strong>Phone:</strong> +54 11 4099-7531</div>

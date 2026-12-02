@@ -2,36 +2,38 @@
 
 import React from "react";
 import { Server, Layout, Database, Wrench, ShieldAlert, Cpu } from "lucide-react";
+import { useT } from "@/i18n/LanguageProvider";
 
 export default function Stack() {
+  const t = useT().stack;
   const categories = [
     {
-      title: "Languages",
+      title: t.categories[0],
       icon: <Cpu className="text-primary" size={20} />,
       items: ["Java (21/17)", "Kotlin (JVM)", "TypeScript", "JavaScript", "Python", "C++ (Arduino)", "SQL", "HTML5 & CSS3"],
     },
     {
-      title: "Backend & Communications",
+      title: t.categories[1],
       icon: <Server className="text-accent" size={20} />,
       items: ["Spring Boot (3.x & 4.0)", "Spring Data JPA", "Spring Security", "OAuth2 / JWT", "REST APIs", "WebSockets (STOMP)", "MQTT", "Spring Mail", "Spring WebFlux"],
     },
     {
-      title: "Databases & Cache",
+      title: t.categories[2],
       icon: <Database className="text-secondary" size={20} />,
       items: ["PostgreSQL", "MySQL", "Redis (Cache & PubSub)", "H2 (Test/Dev)"],
     },
     {
-      title: "Frontend & Mobile",
+      title: t.categories[3],
       icon: <Layout className="text-primary" size={20} />,
       items: ["React (19/18)", "Next.js (App Router)", "Vite", "Tailwind CSS (v4)", "shadcn/ui", "Radix UI", "Jetpack Compose", "Android SDK", "Capacitor"],
     },
     {
-      title: "Infrastructure & DevOps",
+      title: t.categories[4],
       icon: <Wrench className="text-accent" size={20} />,
       items: ["AWS", "Azure", "Docker", "Docker Compose", "Supabase Storage", "Railway", "New Relic", "GitHub Actions", "TeamCity CI"],
     },
     {
-      title: "Quality, Testing & Linters",
+      title: t.categories[5],
       icon: <ShieldAlert className="text-secondary" size={20} />,
       items: ["JUnit 5", "Mockito", "Testcontainers", "Vitest", "Playwright", "JaCoCo (Coverage)", "Checkstyle", "Spotless", "Spotbugs", "ktlint"],
     },
@@ -42,8 +44,8 @@ export default function Stack() {
       <div className="max-w-5xl mx-auto px-6">
         {/* Section Title */}
         <div className="text-center mb-16">
-          <h2 className="font-sans text-xs font-semibold text-primary uppercase tracking-widest mb-3">Tools</h2>
-          <p className="font-sans text-3xl sm:text-4xl font-extrabold text-foreground">Tech Stack</p>
+          <h2 className="font-sans text-xs font-semibold text-primary uppercase tracking-widest mb-3">{t.eyebrow}</h2>
+          <p className="font-sans text-3xl sm:text-4xl font-extrabold text-foreground">{t.title}</p>
           <div className="w-12 h-1 bg-primary mx-auto mt-4 rounded-full" />
         </div>
 
@@ -78,7 +80,7 @@ export default function Stack() {
 
         {/* Print-only layout showing the exact stack in a clean columns structure */}
         <div className="hidden print-only print-section">
-          <h2 className="text-lg font-bold uppercase tracking-wider text-primary border-b pb-1 mb-4">Technical Competencies</h2>
+          <h2 className="text-lg font-bold uppercase tracking-wider text-primary border-b pb-1 mb-4">{t.print}</h2>
           <div className="print-grid">
             {categories.map((cat, idx) => (
               <div key={idx} className="mb-4">

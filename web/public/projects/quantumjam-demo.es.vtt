@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+QuantumJam 2026: al estirar la cadena de H₄, CCSD erra por decenas de miliHartree. El VQE no.
+
+2
+00:00:03.000 --> 00:00:15.000
+Curva de energía: VQE medido en simulador contra FCI exacta y CCSD, distancia por distancia.
+
+3
+00:00:15.000 --> 00:00:21.000
+El VQE le gana a CCSD en 7 de 7 puntos estirados, dentro de la precisión química.
+
+4
+00:00:21.000 --> 00:00:30.000
+Error distancia por distancia en escala logarítmica, contra la franja de 1,6 mHa.
+
+5
+00:00:30.000 --> 00:00:39.000
+Cada punto de la curva, medido con bitstrings, nunca leído del estado simulado.
+
+6
+00:00:39.000 --> 00:00:51.000
+Lo mismo en una computadora cuántica real: ibm_marrakesh, con mitigación de ruido.
+
+7
+00:00:51.000 --> 00:01:00.000
+Las decisiones que importaron y lo que no funcionó.
+
+8
+00:01:00.000 --> 00:01:04.500
+Cómo se hizo y quién lo hizo.

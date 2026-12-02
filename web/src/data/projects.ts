@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import bravitoLogin from "@/assets/projects/bravito-login.webp";
+import bravitoPoster from "@/assets/projects/bravito-demo-poster.webp";
 import timonTest from "@/assets/projects/mi-test.webp";
 import genopassLogin from "@/assets/projects/genopass-home.webp";
 import aureaPoster from "@/assets/projects/aurea-poster.webp";
@@ -22,6 +23,12 @@ export type ProjectLink = {
   kind: "demo" | "repo" | "download";
 };
 
+export type Metric = { value: string; label: string };
+export type Milestone = { when: string; text: string };
+
+/** Why a project has no public demo: shown in place of the demo spotlight. */
+export type Access = "work" | "private" | "thesis";
+
 export type Project = {
   slug: string;
   year: string;
@@ -37,16 +44,22 @@ export type Project = {
   /** Set when the source code can't be shared. */
   privateNote?: string;
   shots?: { src: StaticImageData; caption: string }[];
-  /** A recorded walkthrough served from `public/`. */
-  video?: { src: string; poster: StaticImageData; caption: string };
+  /** A recorded walkthrough served from `public/`; `subtitles` means `<src>.{es,en}.vtt` exist next to it. */
+  video?: { src: string; poster: StaticImageData; caption: string; subtitles?: boolean };
+  /** Big numbers shown when the row opens. Only real, checkable figures. */
+  metrics?: Metric[];
+  /** What happened when, oldest first. */
+  milestones?: Milestone[];
+  access?: Access;
   group: ProjectGroup;
 };
 
-export type ProjectGroup = "featured" | "hackathon" | "challenge" | "university" | "more";
+export type ProjectGroup = "work" | "featured" | "hackathon" | "challenge" | "university" | "more";
 
 /** The sections of the list, in order; they mirror the folders of the portfolio repository. */
 export const GROUPS: { id: ProjectGroup; title: string; blurb?: string; compact: boolean }[] = [
-  { id: "featured", title: "Selected work", compact: false },
+  { id: "work", title: "Work", blurb: "Products built for real clients and companies.", compact: false },
+  { id: "featured", title: "Selected projects", compact: false },
   { id: "hackathon", title: "Hackathons", blurb: "Built in days, with a demo video for each.", compact: false },
   { id: "challenge", title: "Technical challenges", blurb: "Hiring challenges, solved end to end.", compact: true },
   { id: "university", title: "Universidad Austral", blurb: "Coursework and course projects from Computer Engineering.", compact: true },
@@ -73,7 +86,7 @@ export const projects: Project[] = [
       "University comparison with every data point as a filter, and starting points by province.",
       "A multiple-intelligences self-assessment (Timón) that students take without creating an account.",
     ],
-    role: "Full-stack developer and product owner: ran discovery interviews with the client, wrote ADRs, and built API and web features. About 180 commits.",
+    role: "Full-stack developer on a team of six, co-leading the product with one teammate: discovery interviews with the client and stakeholders, decisions on infrastructure, architecture and team management, ADRs, and API and web features end to end. 160+ commits.",
     stack: ["Spring Boot", "Java", "PostgreSQL", "Flyway", "Firebase Auth", "Claude API", "OpenPDF", "Next.js", "React", "TanStack Query", "Tailwind", "Playwright"],
     links: [
       { label: "Open Bravito", href: "https://bravitoapp.vercel.app/login", kind: "demo" },
@@ -84,7 +97,27 @@ export const projects: Project[] = [
       { src: bravitoLogin, caption: "Sign-in" },
       { src: timonTest, caption: "Multiple-intelligences assessment (Timón)" },
     ],
-    group: "featured",
+    video: {
+      src: "/projects/bravito-demo.mp4",
+      poster: bravitoPoster,
+      caption: "One-minute walkthrough on demo data: agenda, session, test results, shared material, CV and comparators",
+      subtitles: true,
+    },
+    metrics: [
+      { value: "6", label: "people on the team" },
+      { value: "2", label: "co-leading the product" },
+      { value: "160+", label: "commits of mine" },
+      { value: "10", label: "months, Mar – Dec 2026" },
+    ],
+    milestones: [
+      { when: "Mar 2026", text: "Discovery with the client and stakeholders to understand the problem." },
+      { when: "Jun 2026", text: "Foundations: database schema, CI quality gates, Docker and continuous deployment." },
+      { when: "Sep 2026", text: "University results, study plans ingested from any format and shared notes between counselors." },
+      { when: "Oct 2026", text: "AI chat about each case, meeting agenda, CV builder with ATS review and professional videos." },
+      { when: "Nov 2026", text: "University comparison, starting points by province and talks with a professional." },
+    ],
+    access: "work",
+    group: "work",
   },
   {
     slug: "citypooling",
@@ -106,7 +139,18 @@ export const projects: Project[] = [
     stack: ["Flutter", "Dart", "Firebase", "Cloud Functions", "Firestore", "Node.js", "Jest", "Mixpanel", "GitHub Actions"],
     links: [],
     privateNote: "Company repositories; the code isn't public.",
-    group: "featured",
+    metrics: [
+      { value: "220", label: "commits" },
+      { value: "~8", label: "developers" },
+      { value: "2", label: "apps: Flutter web and mobile" },
+    ],
+    milestones: [
+      { when: "Sep 2026", text: "Joined the team: Flutter app and Firebase backend, starting with the driver's trip cards." },
+      { when: "Oct 2026", text: "Admin tools: WhatsApp and daily email broadcasts of open trips, with community and location filters." },
+      { when: "Nov 2026", text: "Company trips with full refunds, identity checks through the backend, rating prompts and Mixpanel events." },
+    ],
+    access: "work",
+    group: "work",
   },
   {
     slug: "aurea",
@@ -128,10 +172,15 @@ export const projects: Project[] = [
     stack: ["TypeScript", "Node.js", "PostgreSQL", "Moodle", "Vitest", "Playwright", "ESLint", "Podman", "Nix"],
     links: [{ label: "Project folder", href: `${REPO}/Hackathons/AUREA`, kind: "repo" }],
     privateNote: "Hackathon repository; the code isn't public. The folder has the video and screenshots.",
-    video: { src: "/projects/aurea-demo.mp4", poster: aureaPoster, caption: "One-minute walkthrough on synthetic data: office, student and teacher" },
+    video: { src: "/projects/aurea-demo.mp4", poster: aureaPoster, caption: "One-minute walkthrough on synthetic data: office, student and teacher", subtitles: true },
     shots: [
       { src: aureaReview, caption: "Office: reviewing one case" },
       { src: aureaStudent, caption: "Student home" },
+    ],
+    metrics: [
+      { value: "4th", label: "place out of 10 teams" },
+      { value: "3", label: "people on the team" },
+      { value: "3", label: "views: office, student, teacher" },
     ],
     group: "hackathon",
   },
@@ -156,36 +205,96 @@ export const projects: Project[] = [
       { label: "Project folder", href: `${REPO}/Hackathons/Vinchi`, kind: "repo" },
       { label: "Spec on GitHub", href: "https://github.com/ianespinillo/vinchi", kind: "repo" },
     ],
-    video: { src: "/projects/vinchi-demo.mp4", poster: vinchiPaid, caption: "Simulated wallet: deposit, private payment, maturity and withdrawal" },
+    video: { src: "/projects/vinchi-demo.mp4", poster: vinchiPaid, caption: "Simulated wallet: deposit, private payment, maturity and withdrawal", subtitles: true },
     shots: [
       { src: vinchiPay, caption: "Paying a merchant: which lot the money comes from" },
       { src: vinchiPaid, caption: "After paying: the ledger only sees commitments and nullifiers" },
+    ],
+    metrics: [
+      { value: "5th", label: "place out of 16 teams" },
+      { value: "3", label: "people on the team" },
+      { value: "12%", label: "APR advanced up front" },
     ],
     group: "hackathon",
   },
   {
     slug: "printscript",
     year: "2026",
-    title: "PrintScript and Snippet Searcher",
-    subtitle: "An interpreter for a teaching language, and the platform that runs it",
-    area: "Languages, distributed systems",
+    title: "PrintScript",
+    subtitle: "An interpreter for a small typed teaching language",
+    area: "Languages, Java",
     summary:
-      "PrintScript is a small typed language built for the Software Engineering course: lexer, parser, semantic analysis, interpreter, formatter and linter. Snippet Searcher is the web platform around it, where users write, share, test, lint and format snippets, served by Spring Boot microservices.",
+      "PrintScript is the language of the Software Engineering course: a typed, JavaScript-like language with its own lexer, parser, semantic analysis, interpreter, formatter and linter, published as a library that the Snippet Searcher platform runs.",
     features: [
-      "Interpreter pipeline for language versions 1.0 and 1.1, with a REPL and a CLI to run, format and lint files.",
+      "Interpreter pipeline for language versions 1.0 and 1.1: tokens, syntax tree, semantic checks and execution.",
+      "A REPL and a CLI to run, validate, format and lint files.",
       "Formatter and static analyzer configured with YAML rules.",
+      "Streaming execution with an input queue, so programs that read input run from the browser.",
+      "Published as Gradle packages consumed by the platform's services.",
+    ],
+    role: "Sole contributor to the 2026 interpreter.",
+    stack: ["Java 21", "Gradle", "JUnit 5", "JaCoCo", "GitHub Actions", "GitHub Packages"],
+    links: [{ label: "Interpreter on GitHub", href: "https://github.com/IngsisPrintScript2026/PrintScript", kind: "repo" }],
+    metrics: [
+      { value: "2", label: "language versions, 1.0 and 1.1" },
+      { value: "6", label: "stages: lexer to linter" },
+      { value: "1", label: "contributor: me" },
+    ],
+    group: "university",
+  },
+  {
+    slug: "snippet-searcher",
+    year: "2025 – 2026",
+    title: "Snippet Searcher",
+    subtitle: "A platform to write, share, test and lint PrintScript snippets",
+    area: "Distributed systems, full stack",
+    summary:
+      "The web platform around PrintScript: users write, share, test, lint and format snippets, served by Spring Boot microservices behind NGINX on Azure. I worked on it two years in a row, on two different teams.",
+    features: [
       "Snippets are linted and formatted automatically through an outbox, and revalidated when the parser version changes.",
       "A rule catalog with toggles and typed values, and per-snippet tests that report their result.",
+      "Sharing with permissions managed by a separate service, and Auth0 sign-in.",
       "Interactive execution from the browser, with an input queue.",
       "Deployed on Azure VMs behind NGINX with HTTPS, using Docker Compose, GitHub Actions and New Relic.",
     ],
-    role: "2025: owned the snippet service and the infrastructure (200+ commits). 2026: sole contributor to the interpreter, plus the snippet service and the web UI.",
-    stack: ["Java 21", "Gradle", "Spring Boot", "PostgreSQL", "Redis", "Auth0", "React", "Vite", "Cypress", "Docker", "NGINX", "Azure", "New Relic"],
-    links: [
-      { label: "Interpreter on GitHub", href: "https://github.com/IngsisPrintScript2026/PrintScript", kind: "repo" },
-      { label: "2025 snippet service", href: "https://github.com/IngsisPrintScript/snippet-service-Ingsis", kind: "repo" },
+    role: "2025: owned the snippet service and the infrastructure (200+ commits). 2026: the snippet service and the web UI.",
+    stack: ["Java 21", "Spring Boot", "PostgreSQL", "Redis", "Auth0", "React", "Vite", "Cypress", "Docker", "NGINX", "Azure", "New Relic"],
+    links: [{ label: "2025 snippet service", href: "https://github.com/IngsisPrintScript/snippet-service-Ingsis", kind: "repo" }],
+    metrics: [
+      { value: "200+", label: "commits in 2025" },
+      { value: "2", label: "years, two teams" },
     ],
-    group: "featured",
+    milestones: [
+      { when: "2025", text: "Owned the snippet service and the Azure infrastructure: NGINX, HTTPS, Docker Compose and CI." },
+      { when: "2026", text: "Snippet service again, plus the web UI and the outbox that lints and formats snippets." },
+    ],
+    group: "university",
+  },
+  {
+    slug: "advanced-agent",
+    year: "2026",
+    title: "advanced-agent",
+    subtitle: "A multi-agent system that analyses an unknown repository, built without frameworks",
+    area: "AI agents, Python",
+    summary:
+      "For the Artificial Intelligence course: a coding-agent harness that grew into a team of agents. A coordinator delegates to an explorer, a researcher, an implementer, a tester and a reviewer to analyse an unknown FastAPI repository and write a verifiable report, with RAG, per-project memory, guardrails and observability, using only the OpenAI and Tavily SDKs.",
+    features: [
+      "A coordinator that owns no tools and delegates to five specialised subagents, each with its own tools.",
+      "RAG over a curated corpus, and web search when the corpus isn't enough.",
+      "Per-project memory that briefs the next run with what earlier runs learned.",
+      "Config-driven security policies that fail closed, no-progress nudges and loop guards.",
+      "Observability through an event bus: tokens, cost and latency per model call, exported to OpenTelemetry or Phoenix.",
+      "A web console that streams every delegation, tool call and retrieval live over Server-Sent Events.",
+    ],
+    role: "Team project. I built the web console: the Flask server that runs the coordinator and streams its event bus, the agent-team panel, live activity, observability metrics and the final report.",
+    stack: ["Python 3.11", "OpenAI API", "Tavily", "Flask", "Server-Sent Events", "OpenTelemetry", "Phoenix", "pytest", "uv", "Ruff"],
+    links: [{ label: "Code on GitHub", href: "https://github.com/GarroteSantiago/advanced-agent", kind: "repo" }],
+    metrics: [
+      { value: "6", label: "agents on the team" },
+      { value: "197", label: "automated tests" },
+      { value: "0", label: "orchestration frameworks" },
+    ],
+    group: "university",
   },
   {
     slug: "vision-artificial",
@@ -216,6 +325,11 @@ export const projects: Project[] = [
     shots: [
       { src: visionChess, caption: "Final project: squares and pieces detected on a real board" },
       { src: visionHomography, caption: "TP3: markers located in millimetres, camera and top-down view" },
+    ],
+    metrics: [
+      { value: "5", label: "projects" },
+      { value: "0.979", label: "mAP50 on 12 chess pieces" },
+      { value: "2.6–5.2", label: "mm error with a homography" },
     ],
     group: "university",
   },
@@ -260,6 +374,7 @@ export const projects: Project[] = [
     stack: ["Java", "Spring Boot", "PostgreSQL", "Next.js", "React", "TanStack Query", "Tailwind", "Docker"],
     links: [],
     privateNote: "Product in development; the code isn't public.",
+    access: "private",
     group: "featured",
   },
   {
@@ -283,6 +398,10 @@ export const projects: Project[] = [
       { label: "Code on GitHub", href: `${REPO}/Challenges/GenoPass`, kind: "repo" },
     ],
     shots: [{ src: genopassLogin, caption: "Guard sign-in" }],
+    metrics: [
+      { value: "80%+", label: "test coverage" },
+      { value: "1", label: "QR badge per visit" },
+    ],
     group: "challenge",
   },
   {
@@ -365,10 +484,15 @@ export const projects: Project[] = [
       { label: "Project folder and results", href: `${REPO}/Hackathons/QuantumJam`, kind: "repo" },
       { label: "Team repository", href: "https://github.com/Santiago-Garrote/QJ", kind: "repo" },
     ],
-    video: { src: "/projects/quantumjam-demo.mp4", poster: qjCurve, caption: "The results page: energy curve, error against FCI, hardware run and decisions" },
+    video: { src: "/projects/quantumjam-demo.mp4", poster: qjCurve, caption: "The results page: energy curve, error against FCI, hardware run and decisions", subtitles: true },
     shots: [
       { src: qjCurve, caption: "VQE follows the exact energy while CCSD drifts up to 30.6 mHa away" },
       { src: qjHardware, caption: "The same problem on ibm_marrakesh, before and after mitigation" },
+    ],
+    metrics: [
+      { value: "4th", label: "place out of 12 teams" },
+      { value: "7/7", label: "stretched points beating CCSD" },
+      { value: "1.31", label: "mHa maximum error" },
     ],
     group: "hackathon",
   },
@@ -394,10 +518,15 @@ export const projects: Project[] = [
       { label: "Project folder", href: `${REPO}/Hackathons/SegundosFC`, kind: "repo" },
       { label: "Code on GitHub", href: "https://github.com/segundofs-fc/segundos-fc", kind: "repo" },
     ],
-    video: { src: "/projects/segundos-fc-demo.mp4", poster: segundosPoster, caption: "Building a profile, the ranked matches and the category filters" },
+    video: { src: "/projects/segundos-fc-demo.mp4", poster: segundosPoster, caption: "Building a profile, the ranked matches and the category filters", subtitles: true },
     shots: [
       { src: segundosProfile, caption: "The profile: teams, players, free hours and preferences" },
       { src: segundosCards, caption: "Each match with the reasons behind its rank" },
+    ],
+    metrics: [
+      { value: "5th", label: "place out of 8 teams" },
+      { value: "72", label: "matches ranked per person" },
+      { value: "2", label: "people on the team" },
     ],
     group: "hackathon",
   },
@@ -423,7 +552,7 @@ export const projects: Project[] = [
     year: "2025",
     title: "Tome",
     subtitle: "Personal libraries and book clubs",
-    area: "Full stack, bootcamp",
+    area: "Thesis project, full stack",
     summary:
       "People keep a personal and a public library, add books in bulk from CSV, and run book clubs with invites and discussions.",
     features: [
@@ -432,9 +561,10 @@ export const projects: Project[] = [
       "Sign-in with Okta on the frontend and the backend.",
       "Database tests in isolated containers with Testcontainers.",
     ],
-    role: "Team of four. I built my own backend and frontend in the bootcamp.",
+    role: "Built for Jorge López Bauer's thesis project: my own Kotlin backend and Next.js front end.",
     stack: ["Kotlin", "Spring Boot", "Okta", "PostgreSQL", "Testcontainers", "JaCoCo", "ktlint", "Next.js", "TypeScript", "shadcn/ui"],
     links: [{ label: "Code on GitHub", href: `${REPO}/Tome`, kind: "repo" }],
+    access: "thesis",
     group: "more",
   },
   {

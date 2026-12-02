@@ -1,3 +1,4 @@
+import { LanguageProvider } from "@/i18n/LanguageProvider";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Schibsted_Grotesk, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
@@ -75,7 +76,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${schibsted.variable} ${sourceSerif.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary/20 selection:text-primary">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

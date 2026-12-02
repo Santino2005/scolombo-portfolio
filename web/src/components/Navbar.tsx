@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Menu, X, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { Menu, X, FileText } from "lucide-react";
+import { LanguageToggle, useT } from "@/i18n/LanguageProvider";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -21,14 +22,8 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: "About Me", href: "#about-me" },
-    { name: "Projects", href: "#projects" },
-    { name: "Timeline", href: "#timeline" },
-    { name: "Skills", href: "#skills" },
-    { name: "Stats", href: "#stats" },
-    { name: "Contact", href: "#contact" },
-  ];
+  const t = useT().nav;
+  const navLinks = t.links;
 
   return (
     <nav
@@ -72,15 +67,20 @@ export default function Navbar() {
             <FileText size={14} />
             CV
           </a>
+          <LanguageToggle />
         </div>
 
         {/* Mobile Menu Button */}
+        <div className="flex items-center gap-2 md:hidden">
+        <LanguageToggle />
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-1.5 rounded-lg text-muted hover:text-foreground hover:bg-black/5 transition-colors"
+          aria-label="Menu"
+          className="p-1.5 rounded-lg text-muted hover:text-foreground hover:bg-black/5 transition-colors"
         >
           {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
+        </div>
       </div>
 
       {/* Mobile Links Panel */}
@@ -103,7 +103,7 @@ export default function Navbar() {
             className="flex items-center justify-center gap-2 w-full mt-2 px-4 py-2.5 text-sm font-semibold text-primary border border-primary/20 rounded-full hover:bg-primary hover:text-white transition-all duration-300 shadow-sm"
           >
             <FileText size={16} />
-            Download CV
+            {t.downloadCv}
           </a>
         </div>
       )}

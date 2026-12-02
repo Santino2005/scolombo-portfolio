@@ -2,42 +2,25 @@
 
 import React from "react";
 import { FolderGit2, Code, GraduationCap, CheckCircle } from "lucide-react";
+import { useT } from "@/i18n/LanguageProvider";
 
 export default function Stats() {
-  const statsList = [
-    {
-      icon: <FolderGit2 className="text-primary" size={28} />,
-      value: "8+",
-      label: "Comprehensive Projects",
-      description: "Modular monoliths, IoT, and complete e-commerce applications.",
-    },
-    {
-      icon: <Code className="text-accent" size={28} />,
-      value: "7",
-      label: "Languages Mastered",
-      description: "Java, Kotlin, TypeScript, JS, SQL, Python, C++.",
-    },
-    {
-      icon: <GraduationCap className="text-secondary" size={28} />,
-      value: "4th Year",
-      label: "Computer Engineering",
-      description: "Universidad Austral, Pilar.",
-    },
-    {
-      icon: <CheckCircle className="text-primary" size={28} />,
-      value: "80%+",
-      label: "Test Coverage",
-      description: "Strict testing practices using JaCoCo and Vitest.",
-    },
+  const t = useT().stats;
+  const icons = [
+    <FolderGit2 key="p" className="text-primary" size={28} />,
+    <Code key="l" className="text-accent" size={28} />,
+    <GraduationCap key="u" className="text-secondary" size={28} />,
+    <CheckCircle key="c" className="text-primary" size={28} />,
   ];
+  const statsList = t.items.map((item, i) => ({ ...item, icon: icons[i] }));
 
   return (
     <section id="stats" className="py-20 bg-background/50 grid-bg scroll-mt-10 no-print">
       <div className="max-w-5xl mx-auto px-6">
         {/* Section Title */}
         <div className="text-center mb-14">
-          <h2 className="font-sans text-xs font-semibold text-primary uppercase tracking-widest mb-3">Metrics</h2>
-          <p className="font-sans text-3xl font-extrabold text-foreground">Key Statistics</p>
+          <h2 className="font-sans text-xs font-semibold text-primary uppercase tracking-widest mb-3">{t.eyebrow}</h2>
+          <p className="font-sans text-3xl font-extrabold text-foreground">{t.title}</p>
           <div className="w-12 h-1 bg-primary mx-auto mt-4 rounded-full" />
         </div>
 
