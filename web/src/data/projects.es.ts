@@ -18,11 +18,11 @@ export const projectsEs: Record<string, ProjectText> = {
       "Comparador de universidades donde cada dato funciona como filtro, y puntos de partida por provincia.",
       "Una autoevaluación de inteligencias múltiples (Timón) que los orientados hacen sin crear una cuenta.",
     ],
-    role: "Desarrollador full stack en un equipo de seis, co-liderando el producto con un compañero: entrevistas de discovery con el cliente y los stakeholders, decisiones de infraestructura, arquitectura y gestión del equipo, ADRs, y features de API y web de punta a punta. Más de 160 commits.",
+    role: "Desarrollador full stack en un equipo de seis, co-liderando el producto con un compañero: entrevistas de discovery con el cliente y los stakeholders, decisiones de infraestructura, arquitectura y gestión del equipo, ADRs, y features de API y web de punta a punta.",
     privateNote: "Proyecto del laboratorio de la facultad; el código no es público.",
     links: ["Abrir Bravito", "Hacer el test Timón"],
     shots: ["Inicio de sesión", "Test de inteligencias múltiples (Timón)"],
-    metrics: ["personas en el equipo", "co-liderando el producto", "commits míos", "meses, Mar – Dic 2026"],
+    metrics: ["personas en el equipo", "co-liderando el producto", "meses, Mar – Dic 2026"],
     milestones: [
       { when: "Mar 2026", text: "Discovery con el cliente y los stakeholders para entender el problema." },
       { when: "Jun 2026", text: "Bases: esquema de la base de datos, quality gates en CI, Docker y deploy continuo." },
@@ -44,9 +44,9 @@ export const projectsEs: Record<string, ProjectText> = {
       "Calificaciones recalculadas dentro de transacciones y eventos de analítica de producto en Mixpanel.",
       "Notificaciones push web a través del service worker y una página de admin que comparte los viajes abiertos por WhatsApp.",
     ],
-    role: "Desarrollador en un equipo de unas ocho personas. 220 commits entre la app y el backend desde septiembre de 2026.",
+    role: "Desarrollador en un equipo de unas ocho personas, en la app y el backend desde septiembre de 2026.",
     privateNote: "Repositorios de la empresa; el código no es público.",
-    metrics: ["commits", "desarrolladores", "apps: Flutter web y mobile"],
+    metrics: ["desarrolladores", "apps: Flutter web y mobile"],
     milestones: [
       { when: "Sep 2026", text: "Me sumé al equipo: app de Flutter y backend de Firebase, empezando por las tarjetas de viaje del conductor." },
       { when: "Oct 2026", text: "Herramientas de admin: difusión por WhatsApp y por email diario de los viajes abiertos, con filtros por comunidad y ubicación." },
@@ -223,19 +223,6 @@ export const projectsEs: Record<string, ProjectText> = {
       "Las deudas saldadas quedan como historial de pagos.",
     ],
     links: ["Descargar el APK", "Código en GitHub"],
-  },
-  nufli: {
-    subtitle: "Un solo backend para una app de nutrición y una de fitness",
-    area: "Salud, backend",
-    summary:
-      "Cuentas compartidas, nutrición y entrenamiento para dos apps mobile, Nutrity y Flitness, con cada dominio separado y un balance energético diario que combina los dos.",
-    features: [
-      "Tokens de acceso con refresh tokens rotativos.",
-      "Objetivos de calorías y macros a partir de las fórmulas de Mifflin-St Jeor y TDEE.",
-      "Volumen de entrenamiento, 1RM estimado y gasto energético del cardio.",
-      "Documentación OpenAPI y migraciones con Flyway.",
-    ],
-    links: ["Código en GitHub"],
   },
   "vir-ttend": {
     subtitle: "Asistencia escolar con alertas tempranas de deserción",

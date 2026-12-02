@@ -86,7 +86,7 @@ export const projects: Project[] = [
       "University comparison with every data point as a filter, and starting points by province.",
       "A multiple-intelligences self-assessment (Timón) that students take without creating an account.",
     ],
-    role: "Full-stack developer on a team of six, co-leading the product with one teammate: discovery interviews with the client and stakeholders, decisions on infrastructure, architecture and team management, ADRs, and API and web features end to end. 160+ commits.",
+    role: "Full-stack developer on a team of six, co-leading the product with one teammate: discovery interviews with the client and stakeholders, decisions on infrastructure, architecture and team management, ADRs, and API and web features end to end.",
     stack: ["Spring Boot", "Java", "PostgreSQL", "Flyway", "Firebase Auth", "Claude API", "OpenPDF", "Next.js", "React", "TanStack Query", "Tailwind", "Playwright"],
     links: [
       { label: "Open Bravito", href: "https://bravitoapp.vercel.app/login", kind: "demo" },
@@ -106,7 +106,6 @@ export const projects: Project[] = [
     metrics: [
       { value: "6", label: "people on the team" },
       { value: "2", label: "co-leading the product" },
-      { value: "160+", label: "commits of mine" },
       { value: "10", label: "months, Mar – Dec 2026" },
     ],
     milestones: [
@@ -135,12 +134,11 @@ export const projects: Project[] = [
       "Ratings recomputed inside transactions, and product analytics events in Mixpanel.",
       "Web push notifications through the service worker, and an admin page that shares open trips over WhatsApp.",
     ],
-    role: "Developer on a team of about eight. 220 commits across the app and the backend since September 2026.",
+    role: "Developer on a team of about eight, on the app and the backend since September 2026.",
     stack: ["Flutter", "Dart", "Firebase", "Cloud Functions", "Firestore", "Node.js", "Jest", "Mixpanel", "GitHub Actions"],
     links: [],
     privateNote: "Company repositories; the code isn't public.",
     metrics: [
-      { value: "220", label: "commits" },
       { value: "~8", label: "developers" },
       { value: "2", label: "apps: Flutter web and mobile" },
     ],
@@ -424,24 +422,6 @@ export const projects: Project[] = [
       { label: "Code on GitHub", href: "https://github.com/Santino2005/Santino-MobileApp-ZeroDebt", kind: "repo" },
     ],
     group: "featured",
-  },
-  {
-    slug: "nufli",
-    year: "2026",
-    title: "NuFli",
-    subtitle: "One backend for a nutrition app and a fitness app",
-    area: "Health, backend",
-    summary:
-      "Shared accounts, nutrition and training for two mobile apps, Nutrity and Flitness, with each domain kept separate and a daily energy balance that combines both.",
-    features: [
-      "Access tokens with rotating refresh tokens.",
-      "Calorie and macro targets from the Mifflin-St Jeor and TDEE formulas.",
-      "Training volume, estimated one-rep max and cardio energy burn.",
-      "OpenAPI docs and Flyway migrations.",
-    ],
-    stack: ["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "Flyway", "Docker"],
-    links: [{ label: "Code on GitHub", href: "https://github.com/Sownly/NuFli-bakcend", kind: "repo" }],
-    group: "more",
   },
   {
     slug: "vir-ttend",
