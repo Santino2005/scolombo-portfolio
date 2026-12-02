@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visión Artificial – demo de los TPs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f3f2ee;
+  --surface: #ffffff;
+  --ink: #17191e;
+  --muted: #5b616c;
+  --rule: #d9d7d0;
+  --accent: #c9480b;
+  --ok: #1d7a50;
+  --bad: #b42318;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --display: "Archivo", "IBM Plex Sans", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+/* Masthead */
+.masthead { padding: 72px 0 40px; }
+.kicker { font: 500 15px var(--sans); color: var(--muted); margin: 0 0 18px; }
+.masthead h1 { font: 800 clamp(44px, 7vw, 92px)/0.95 var(--display); font-stretch: 112%; letter-spacing: -0.03em; margin: 0; }
+.lede { max-width: 640px; margin: 22px 0 0; font-size: 19px; color: #2b2f36; }
+.team { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+
+/* Index bar */
+.toc { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.toc ol { list-style: none; margin: 0 auto; padding: 0 28px; max-width: 1180px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.toc a { display: flex; align-items: baseline; gap: 8px; padding: 14px 14px 12px; text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; color: var(--muted); font-weight: 500; }
+.toc a span { font: 700 13px var(--display); font-stretch: 125%; color: var(--ink); }
+.toc a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* Sections */
+.tp { padding: 88px 0 24px; border-bottom: 1px solid var(--rule); }
+.tp-head { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 8px 40px; align-items: start; }
+.tp-num { font: 800 64px/0.9 var(--display); font-stretch: 125%; color: var(--accent); letter-spacing: -0.02em; }
+.tp-num-word { font-size: 42px; font-stretch: 112%; padding-top: 4px; }
+.tp-head h2 { font: 700 40px/1.05 var(--display); font-stretch: 100%; letter-spacing: -0.02em; margin: 0; }
+.tp-head .lede { margin-top: 12px; font-size: 18px; }
+.tags { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { font: 500 13px var(--mono); padding: 4px 9px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); }
+.tp-grid { display: grid; grid-template-columns: 180px minmax(0, 5fr) minmax(0, 7fr); gap: 40px; margin-top: 48px; align-items: start; }
+.tp-grid > :first-child { grid-column: 2; }
+.tp-wide { margin: 48px 0 0 220px; }
+h3 { font: 600 15px var(--sans); text-transform: none; margin: 0 0 14px; color: var(--ink); }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding: 0 0 18px 40px; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--ink); font: 600 13px/23px var(--mono); text-align: center; }
+.steps b { font-weight: 600; }
+.note { margin: 18px 0 0; padding: 12px 14px; border-left: 3px solid var(--rule); color: var(--muted); font-size: 15px; background: rgba(255,255,255,.5); }
+
+/* Viewfinder frames: registration marks on the corners, like a camera overlay */
+figure { margin: 0; }
+.frame { position: relative; padding: 10px; background: var(--surface); }
+.frame::before, .frame::after { content: ""; position: absolute; width: 18px; height: 18px; border: 2px solid var(--ink); pointer-events: none; }
+.frame::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.frame::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.frame img, .frame video { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.figs { display: grid; gap: 28px; }
+.figs.two { grid-template-columns: 1fr 1fr; }
+
+/* Numbers */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 28px; }
+.stat { background: var(--surface); padding: 16px 18px; }
+.stat b { display: block; font: 600 30px/1.1 var(--mono); letter-spacing: -0.02em; }
+.stat span { font-size: 14px; color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 20px; background: var(--surface); }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; color: var(--muted); font-size: 13px; }
+td.num { font-family: var(--mono); }
+.fen { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; padding: 14px 16px; background: var(--ink); color: #f3f2ee; font: 500 15px var(--mono); word-break: break-all; }
+.fen a { color: #ffb48a; white-space: nowrap; font-family: var(--sans); font-weight: 600; }
+
+/* TP1 simulator */
+.sim { background: var(--surface); border: 1px solid var(--rule); padding: 20px; }
+.sim svg { width: 100%; height: auto; display: block; background: #f7f6f2; }
+.sim-controls { display: grid; gap: 12px; margin-top: 16px; }
+.sim-controls label { display: grid; grid-template-columns: 150px 1fr 120px; gap: 12px; align-items: center; font-size: 14px; }
+.sim-controls output { font: 500 13px var(--mono); color: var(--muted); }
+input[type=range] { accent-color: var(--accent); width: 100%; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.presets button { font: 500 14px var(--sans); padding: 7px 12px; border: 1px solid var(--ink); background: transparent; cursor: pointer; border-radius: 4px; }
+.presets button:hover { background: var(--ink); color: var(--paper); }
+.meter { display: flex; align-items: center; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
+.cells { display: grid; grid-template-columns: repeat(10, 18px); gap: 3px; }
+.cells i { height: 18px; background: #e7e5df; }
+.cells i.on { background: var(--accent); }
+.verdict { font: 600 14px var(--sans); padding: 5px 10px; border-radius: 4px; }
+.verdict.ok { color: var(--ok); background: #e3f2ea; }
+.verdict.warn { color: #8a4a00; background: #fbeedd; }
+.verdict.alert { color: #fff; background: var(--bad); }
+
+footer { padding: 56px 0 80px; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 900px) {
+  .wrap { padding: 0 16px; }
+  .toc ol { padding: 0 16px; }
+  .tp { padding-top: 64px; }
+  .tp-head, .tp-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .tp-grid > :first-child { grid-column: auto; }
+  .tp-num, .tp-num-word { font-size: 44px; }
+  .tp-head h2 { font-size: 32px; }
+  .tp-wide { margin-left: 0; }
+  .figs.two { grid-template-columns: 1fr; }
+  .sim-controls label { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<header class="masthead wrap">
+  <p class="kicker">Ingeniería en Informática, Universidad Austral, segundo cuatrimestre 2026</p>
+  <h1>Visión Artificial</h1>
+  <p class="lede">Cinco trabajos prácticos, de seguir la mirada con la webcam a leer una partida de ajedrez desde una foto. Todo lo que ves acá lo generó el código de cada TP; cuando hacía falta una cámara en vivo, está aclarado.</p>
+  <p class="team">Equipo: Santino Colombo, Julián Ritondale e Ignacio Correa.</p>
+</header>
+
+<nav class="toc" aria-label="Trabajos prácticos">
+  <ol>
+    <li><a href="#tp1"><span>TP1</span>Mirada</a></li>
+    <li><a href="#tp2"><span>TP2</span>Formas</a></li>
+    <li><a href="#tp3"><span>TP3</span>Homografía</a></li>
+    <li><a href="#tp4"><span>TP4</span>Detección</a></li>
+    <li><a href="#final"><span>FINAL</span>Ajedrez</a></li>
+  </ol>
+</nav>
+
+<main class="wrap">
+  <!-- TP1 -->
+  <section class="tp" id="tp1" aria-labelledby="tp1-t">
+    <div class="tp-head">
+      <div class="tp-num">TP1</div>
+      <div>
+        <h2 id="tp1-t">¿Estás mirando la pantalla?</h2>
+        <p class="lede">Un detector de mirada con la webcam: si dejás de mirar la pantalla, salta una alerta con sonido hasta que volvés.</p>
+        <ul class="tags"><li>MediaPipe Face Mesh</li><li>OpenCV</li><li>landmarks de iris</li></ul>
+      </div>
+    </div>
+    <div class="tp-grid">
+      <div>
+        <h3>Cómo decide</h3>
+        <ol class="steps">
+          <li>MediaPipe ubica los puntos de cada ojo: las <b>dos comisuras</b>, los <b>párpados</b> y el <b>centro del iris</b>.</li>
+          <li>Con el alto y el ancho del ojo calcula su apertura. Si es menor a <b>0,15</b>, el ojo está cerrado y la medición no sirve.</li>
+          <li>Mide dónde está el iris: en horizontal, como fracción del ancho del ojo (válido entre <b>0,35 y 0,65</b>); en vertical, su desvío respecto de la línea de las comisuras (válido entre <b>−0,10 y 0</b>).</li>
+          <li>Cada cuadro fuera de rango suma uno; mirar la pantalla vuelve el contador a cero. Con <b>10 cuadros seguidos</b> aparece la alerta.</li>
+        </ol>
+        <p class="note">Probá la regla acá al lado. Es una simulación de la lógica de <code>tp1/main.py</code> con sus umbrales reales; el TP corre sobre la webcam.</p>
+      </div>
+      <div class="sim" id="gaze">
+        <svg viewBox="0 0 360 200" role="img" aria-label="Ojo con el iris en la posición elegida">
+          <defs><clipPath id="eyeClip"><path id="eyeShape"/></clipPath></defs>
+          <rect x="60" y="20" width="240" height="160" fill="none"/>
+          <rect id="bandH" y="20" height="160" fill="#1d7a50" opacity="0.08"/>
+          <path id="eyeFill" fill="#fff"/>
+          <g clip-path="url(#eyeClip)">
+            <circle id="iris" r="30" fill="#6b4f3a"/>
+            <circle id="pupil" r="12" fill="#17191e"/>
+          </g>
+          <path id="eyeLine" fill="none" stroke="#17191e" stroke-width="2.5"/>
+          <line x1="60" y1="100" x2="300" y2="100" stroke="#c9480b" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="60" cy="100" r="4" fill="#c9480b"/><circle cx="300" cy="100" r="4" fill="#c9480b"/>
+          <circle id="irisDot" r="4" fill="#c9480b"/>
+        </svg>
+        <div class="sim-controls">
+          <label>Mirada horizontal <input type="range" id="h" min="0.1" max="0.9" step="0.01" value="0.5"><output id="hOut"></output></label>
+          <label>Mirada vertical <input type="range" id="v" min="-0.25" max="0.15" step="0.01" value="-0.04"><output id="vOut"></output></label>
+          <label>Apertura del ojo <input type="range" id="ear" min="0.04" max="0.4" step="0.01" value="0.3"><output id="earOut"></output></label>
+        </div>
+        <div class="presets">
+          <button type="button" data-h="0.5" data-v="-0.04" data-ear="0.3">Mirar la pantalla</button>
+          <button type="button" data-h="0.78" data-v="-0.04" data-ear="0.3">Mirar al costado</button>
+          <button type="button" data-h="0.5" data-v="0.1" data-ear="0.22">Mirar el celular</button>
+          <button type="button" data-h="0.5" data-v="-0.04" data-ear="0.06">Cerrar los ojos</button>
+        </div>
+        <div class="meter" aria-live="polite">
+          <div class="cells" id="cells" aria-hidden="true"></div>
+          <span class="verdict ok" id="verdict">Mirando la pantalla</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TP2 -->
+  <section class="tp" id="tp2" aria-labelledby="tp2-t">
+    <div class="tp-head">
+      <div class="tp-num">TP2</div>
+      <div>
+        <h2 id="tp2-t">Qué pieza de Tetris es</h2>
+        <p class="lede">Reconoce las piezas Z, L, I, O y T por su forma, sin importar dónde estén, su tamaño ni cómo estén giradas.</p>
+        <ul class="tags"><li>umbral adaptativo</li><li>contornos</li><li>momentos de Hu</li><li>árbol de decisión</li></ul>
+      </div>
+    </div>
+    <div class="tp-grid">
+      <div>
+        <h3>Cómo funciona</h3>
+        <ol class="steps">
+          <li>Binariza la imagen con <b>umbral adaptativo</b> (bloque de 45, constante 10) y limpia el ruido con una apertura.</li>
+          <li>Se queda con el <b>contorno más grande</b>: la silueta de la pieza.</li>
+          <li>De esa silueta calcula los <b>7 momentos de Hu</b> en escala logarítmica. No cambian si la pieza se mueve, se agranda o rota.</li>
+          <li>Un <b>árbol de decisión</b> entrenado con esos 7 números elige la clase. La demo en vivo hace lo mismo con cada forma que ve la cámara.</li>
+        </ol>
+      </div>
+      <div class="figs">
+        <figure><div class="frame"><img src="assets/tp2/pieces.webp" alt="Las cinco piezas con su contorno detectado y la clase que predijo el árbol" loading="lazy"></div>
+          <figcaption>Una imagen por clase del dataset: contorno detectado y clase predicha.</figcaption></figure>
+        <figure><div class="frame"><img src="assets/tp2/rotation.webp" alt="La pieza T rotada 0, 45, 90 y 135 grados, clasificada como T en todos los casos" loading="lazy"></div>
+          <figcaption>La misma T rotada: los tres primeros momentos de Hu pasan de (2,975; 6,260; 9,643) a (2,974; 6,259; 9,641), y la clase no cambia.</figcaption></figure>
+      </div>
+    </div>
+    <div class="tp-wide">
+      <div class="stats">
+        <div class="stat"><b>74,5 %</b><span>precisión con validación leave-one-out</span></div>
+        <div class="stat"><b>55</b><span>muestras en el dataset</span></div>
+        <div class="stat"><b>5</b><span>clases de pieza</span></div>
+        <div class="stat"><b>7</b><span>momentos de Hu por forma</span></div>
+      </div>
+      <p class="note">Sobre las mismas imágenes con las que se entrenó acierta 55 de 57, pero eso no mide nada: por eso la cifra de arriba sale de entrenar 55 veces dejando una muestra afuera y predecirla.</p>
+    </div>
+  </section>
+
+  <!-- TP3 -->
+  <section class="tp" id="tp3" aria-labelledby="tp3-t">
+    <div class="tp-head">
+      <div class="tp-num">TP3</div>
+      <div>
+        <h2 id="tp3-t">Medir en milímetros con una cámara</h2>
+        <p class="lede">Con una cámara fija, ubica marcadores ArUco sobre una mesa en milímetros reales y con su orientación.</p>
+        <ul class="tags"><li>ArUco</li><li>homografía</li><li>vista cenital</li></ul>
+      </div>
+    </div>
+    <div class="tp-grid">
+      <div>
+        <h3>Cómo funciona</h3>
+        <ol class="steps">
+          <li><b>Registro (tecla R):</b> un marcador de 100 mm de lado define el origen, los ejes y la escala del plano.</li>
+          <li>Con sus cuatro esquinas calcula la <b>homografía</b> que lleva cada píxel de la imagen a milímetros sobre la mesa.</li>
+          <li><b>Localización:</b> cada marcador que se mueve sobre el plano muestra su posición (x, y) en mm y su ángulo.</li>
+          <li>Una segunda ventana dibuja la <b>vista cenital</b>, como si la cámara mirara desde arriba.</li>
+        </ol>
+        <p class="note">Escena sintética: una mesa dibujada a 1 px por mm, vista con la perspectiva de una cámara inclinada, con desenfoque y ruido. Sobre ella corre el código real del TP3, y como sabemos dónde está cada marcador podemos medir el error.</p>
+      </div>
+      <figure><div class="frame"><video src="assets/tp3/tp3-clip.mp4" muted loop playsinline autoplay preload="metadata" aria-label="El marcador 7 recorre un arco sobre la mesa mientras el sistema muestra su posición en milímetros"></video></div>
+        <figcaption>Ventana de cámara y vista cenital del TP3 mientras el marcador 7 recorre un arco y gira.</figcaption></figure>
+    </div>
+    <div class="tp-wide">
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Marcador</th><th>Posición real (mm)</th><th>Medida (mm)</th><th>Error</th><th>Ángulo real</th><th>Medido</th></tr></thead>
+        <tbody>
+          <tr><td>7</td><td class="num">(320, 180)</td><td class="num">(315,9, 176,9)</td><td class="num">5,2 mm</td><td class="num">30°</td><td class="num">30,0°</td></tr>
+          <tr><td>23</td><td class="num">(−260, 210)</td><td class="num">(−261,7, 213,3)</td><td class="num">3,7 mm</td><td class="num">−45°</td><td class="num">−45,3°</td></tr>
+          <tr><td>12</td><td class="num">(180, −250)</td><td class="num">(180,1, −252,6)</td><td class="num">2,6 mm</td><td class="num">120°</td><td class="num">119,9°</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TP4 -->
+  <section class="tp" id="tp4" aria-labelledby="tp4-t">
+    <div class="tp-head">
+      <div class="tp-num">TP4</div>
+      <div>
+        <h2 id="tp4-t">Personas, autos, aviones y tanques</h2>
+        <p class="lede">Un detector YOLOv8 entrenado por nosotros con cuatro clases, con un script que procesa imágenes sueltas o carpetas enteras.</p>
+        <ul class="tags"><li>YOLOv8n</li><li>Ultralytics</li><li>Colab</li></ul>
+      </div>
+    </div>
+    <div class="tp-grid">
+      <div>
+        <h3>Cómo funciona</h3>
+        <ol class="steps">
+          <li>Partimos de un dataset filtrado a cuatro clases: <b>persona, auto, avión y tanque</b>.</li>
+          <li>Entrenamos un <b>YOLOv8n</b> en Colab; el proceso completo está en el notebook del TP.</li>
+          <li><code>main.py</code> carga los pesos (<code>best.pt</code>) y predice con un umbral de confianza de 0,25 por defecto, con visor interactivo o en modo por lotes.</li>
+        </ol>
+        <p class="note">Estas predicciones son del modelo corriendo ahora sobre las imágenes de prueba del TP. En la foto aérea de un portaaviones no detectó los aviones de la cubierta: con vistas cenitales tan distintas a las del entrenamiento, el modelo se pierde.</p>
+      </div>
+      <div class="figs two">
+        <figure><div class="frame"><img src="assets/tp4/pred_varios_autos.webp" alt="Vista aérea nocturna de una calle con 19 autos detectados" loading="lazy"></div><figcaption>19 autos y 1 persona, hasta 97 % de confianza.</figcaption></figure>
+        <figure><div class="frame"><img src="assets/tp4/pred_otro_tanque.webp" alt="Cuatro tanques en fila, todos detectados" loading="lazy"></div><figcaption>4 tanques, entre 74 % y 86 %.</figcaption></figure>
+        <figure><div class="frame"><img src="assets/tp4/pred_soldados_y_tanque.webp" alt="Soldados sobre un tanque, con el tanque y dos personas detectadas" loading="lazy"></div><figcaption>1 tanque y 2 personas.</figcaption></figure>
+        <figure><div class="frame"><img src="assets/tp4/pred_soldadosYCiviles.webp" alt="Soldados y civiles, tres personas detectadas" loading="lazy"></div><figcaption>3 personas, la más clara al 85 %.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final -->
+  <section class="tp" id="final" aria-labelledby="final-t">
+    <div class="tp-head">
+      <div class="tp-num tp-num-word">FINAL</div>
+      <div>
+        <h2 id="final-t">De la foto del tablero a la partida</h2>
+        <p class="lede">Sacás una foto a un tablero de ajedrez real y la app devuelve la posición en notación FEN, lista para analizarla en Lichess.</p>
+        <ul class="tags"><li>YOLOv8n-pose</li><li>YOLOv8n</li><li>homografía</li><li>python-chess</li><li>Gradio</li></ul>
+      </div>
+    </div>
+    <div class="tp-grid">
+      <div>
+        <h3>El pipeline</h3>
+        <ol class="steps">
+          <li><b>Esquinas:</b> un YOLOv8n-pose encuentra los puntos clave del tablero y se ajustan a las líneas reales con gradientes de Sobel.</li>
+          <li><b>Piezas:</b> un YOLOv8n detecta las 12 clases (rey, dama, torre, alfil, caballo y peón de cada color).</li>
+          <li><b>Casillas:</b> una homografía lleva el tablero a una vista cenital de 800 × 800 px; cada pieza cae en la casilla donde apoya su base.</li>
+          <li><b>FEN:</b> arma la notación con turno, enroques y captura al paso, la valida con python-chess y genera el link de Lichess.</li>
+        </ol>
+      </div>
+      <figure><div class="frame"><video src="assets/tpfinal/gradio-demo.mp4" muted loop playsinline autoplay preload="metadata" aria-label="La app recibe la foto, detecta las esquinas y devuelve el FEN"></video></div>
+        <figcaption>La app real corriendo: sube la foto, detecta las esquinas, elegimos hacia dónde mueven las blancas y analiza.</figcaption></figure>
+    </div>
+    <div class="tp-wide">
+      <div class="figs two">
+        <figure><div class="frame"><img src="../tpFinal/samples/sample3.jpg" alt="Foto de un tablero con una partida en curso" loading="lazy"></div><figcaption>La foto de entrada.</figcaption></figure>
+        <figure><div class="frame"><img src="assets/tpfinal/sample3_result.webp" alt="El mismo tablero con la grilla de casillas y la letra de cada pieza detectada" loading="lazy"></div><figcaption>Grilla de casillas y pieza detectada en cada una: 27 de 27.</figcaption></figure>
+      </div>
+      <div class="fen"><span>r2k1r2/b2p3p/1p1n1pn1/2p1q1p1/P1P5/1Q1NBb2/1P1PP1PN/RB2K3 w Q - 0 1</span>
+        <a href="https://lichess.org/analysis/r2k1r2/b2p3p/1p1n1pn1/2p1q1p1/P1P5/1Q1NBb2/1P1PP1PN/RB2K3_w_Q_-_0_1" target="_blank" rel="noopener">Abrir en Lichess</a></div>
+      <div class="stats">
+        <div class="stat"><b>0,979</b><span>mAP50 del detector de piezas</span></div>
+        <div class="stat"><b>0,966</b><span>precisión de piezas</span></div>
+        <div class="stat"><b>0,986</b><span>recall de piezas</span></div>
+        <div class="stat"><b>0,995</b><span>mAP de las esquinas (pose)</span></div>
+      </div>
+      <p class="note">Métricas de validación de los notebooks de entrenamiento: 606 imágenes para piezas y 339 para esquinas.</p>
+
+      <h3 style="margin-top:56px">Cuando falla</h3>
+      <div class="figs two">
+        <figure><div class="frame"><img src="assets/tpfinal/sample5_result.webp" alt="Grilla desalineada porque las esquinas cercanas se detectaron mal" loading="lazy"></div><figcaption>Con otra perspectiva, el modelo ubica mal las esquinas de abajo y la grilla se corre.</figcaption></figure>
+        <figure><div class="frame"><img src="assets/tpfinal/sample5_manual_result.webp" alt="Grilla alineada con esquinas marcadas a mano" loading="lazy"></div><figcaption>Marcando las esquinas a mano en la app, la grilla calza.</figcaption></figure>
+      </div>
+      <p class="note">Aun con la grilla bien, el detector confunde una torre blanca con un alfil y un alfil con un peón, y no ve el rey blanco del borde, así que el FEN no es válido. Es el límite que también documentamos: datasets chicos y tableros o ángulos distintos a los de entrenamiento. Un error en una sola pieza alcanza para romper la posición.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Los resultados de esta página se regeneran con los scripts de <code>demo/tools/</code> sobre el código de cada TP.</p>
+</footer>
+
+<script>
+// TP1: the same decision rule as tp1/main.py, run on slider values at ~10 frames per second.
+(() => {
+  const T = { ear: 0.15, hMin: 0.35, hMax: 0.65, vMin: -0.10, vMax: 0, frames: 10 };
+  const X0 = 60, W = 240, CY = 100;
+  const $ = (id) => document.getElementById(id);
+  const h = $("h"), v = $("v"), ear = $("ear");
+  const cells = $("cells"), verdict = $("verdict");
+  for (let i = 0; i < T.frames; i++) cells.appendChild(document.createElement("i"));
+  $("bandH").setAttribute("x", X0 + T.hMin * W);
+  $("bandH").setAttribute("width", (T.hMax - T.hMin) * W);
+  let away = 0;
+  const fmt = (n) => n.toFixed(2).replace(".", ",").replace("-", "−");
+
+  function draw() {
+    const half = (Number(ear.value) * W) / 2;
+    const eye = `M ${X0} ${CY} Q ${X0 + W / 2} ${CY - half * 2} ${X0 + W} ${CY} Q ${X0 + W / 2} ${CY + half * 2} ${X0} ${CY} Z`;
+    ["eyeShape", "eyeFill", "eyeLine"].forEach((id) => $(id).setAttribute("d", eye));
+    const ix = X0 + Number(h.value) * W, iy = CY + Number(v.value) * W;
+    ["iris", "pupil"].forEach((id) => { $(id).setAttribute("cx", ix); $(id).setAttribute("cy", iy); });
+    $("irisDot").setAttribute("cx", ix); $("irisDot").setAttribute("cy", iy);
+    $("hOut").textContent = `${fmt(+h.value)} (0,35–0,65)`;
+    $("vOut").textContent = `${fmt(+v.value)} (−0,10–0)`;
+    $("earOut").textContent = `${fmt(+ear.value)} (mín. 0,15)`;
+  }
+
+  function tick() {
+    const closed = Number(ear.value) <= T.ear;
+    const hOk = Number(h.value) > T.hMin && Number(h.value) < T.hMax;
+    const vOk = Number(v.value) > T.vMin && Number(v.value) < T.vMax;
+    away = closed || !(hOk && vOk) ? Math.min(away + 1, T.frames) : 0;
+    [...cells.children].forEach((c, i) => c.classList.toggle("on", i < away));
+    if (away >= T.frames) { verdict.className = "verdict alert"; verdict.textContent = "Alerta: mirá la pantalla"; }
+    else if (away > 0) { verdict.className = "verdict warn"; verdict.textContent = closed ? `Ojo cerrado (${away}/10)` : `Fuera de rango (${away}/10)`; }
+    else { verdict.className = "verdict ok"; verdict.textContent = "Mirando la pantalla"; }
+  }
+
+  [h, v, ear].forEach((el) => el.addEventListener("input", draw));
+  document.querySelectorAll("#gaze .presets button").forEach((b) => b.addEventListener("click", () => {
+    h.value = b.dataset.h; v.value = b.dataset.v; ear.value = b.dataset.ear; draw();
+  }));
+  draw();
+  setInterval(tick, 100);
+})();
+
+// Index bar: mark the section in view.
+(() => {
+  const links = [...document.querySelectorAll(".toc a")];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => {
+        const current = a.hash === "#" + e.target.id;
+        a.setAttribute("aria-current", current ? "true" : "false");
+        if (current) a.parentElement.parentElement.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
+      });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("section.tp").forEach((s) => io.observe(s));
+})();
+
+// Respect reduced motion: don't autoplay the clips.
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+}
+</script>
+</body>
+</html>

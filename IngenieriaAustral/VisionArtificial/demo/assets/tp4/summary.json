@@ -1,0 +1,44 @@
+[
+  {
+    "image": "soldados_y_tanque.png",
+    "detections": {
+      "Tank": 1,
+      "Person": 2
+    },
+    "max_conf": 0.85
+  },
+  {
+    "image": "aviones.png",
+    "detections": {
+      "Airplane": 8
+    },
+    "max_conf": 0.8
+  },
+  {
+    "image": "varios_autos.jpg",
+    "detections": {
+      "Car": 19,
+      "Person": 1
+    },
+    "max_conf": 0.97
+  },
+  {
+    "image": "portaaviones_2.png",
+    "detections": {},
+    "max_conf": 0
+  },
+  {
+    "image": "soldadosYCiviles.jpg",
+    "detections": {
+      "Person": 3
+    },
+    "max_conf": 0.85
+  },
+  {
+    "image": "otro_tanque.jpg",
+    "detections": {
+      "Tank": 4
+    },
+    "max_conf": 0.86
+  }
+]

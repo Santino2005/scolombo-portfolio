@@ -1,0 +1,46 @@
+[
+  {
+    "sample": "sample1.jpg",
+    "white_moves": "Right",
+    "corners": "Four corners detected automatically. Click the image to replace them manually, or analyze this position.",
+    "fen": "8/8/8/3p4/8/8/8/8 w - - 0 1",
+    "status": "Invalid chess position (castling ignored, pieces not on home squares: KQkq)",
+    "lichess": "https://lichess.org/analysis/8/8/8/3p4/8/8/8/8_w_-_-_0_1",
+    "details": "Corners: corner model (4); piece detections: 1; occupied squares: 1; white moves: Right"
+  },
+  {
+    "sample": "sample2.jpg",
+    "white_moves": "Right",
+    "corners": "Four corners detected automatically. Click the image to replace them manually, or analyze this position.",
+    "fen": "8/8/8/7q/8/8/8/8 w - - 0 1",
+    "status": "Invalid chess position (castling ignored, pieces not on home squares: KQkq)",
+    "lichess": "https://lichess.org/analysis/8/8/8/7q/8/8/8/8_w_-_-_0_1",
+    "details": "Corners: corner model (4); piece detections: 1; occupied squares: 1; white moves: Right"
+  },
+  {
+    "sample": "sample3.jpg",
+    "white_moves": "Right",
+    "corners": "Four corners detected automatically. Click the image to replace them manually, or analyze this position.",
+    "fen": "r2k1r2/b2p3p/1p1n1pn1/2p1q1p1/P1P5/1Q1NBb2/1P1PP1PN/RB2K3 w Q - 0 1",
+    "status": "OK (castling ignored, pieces not on home squares: Kkq)",
+    "lichess": "https://lichess.org/analysis/r2k1r2/b2p3p/1p1n1pn1/2p1q1p1/P1P5/1Q1NBb2/1P1PP1PN/RB2K3_w_Q_-_0_1",
+    "details": "Corners: corner model (4); piece detections: 27; occupied squares: 27; white moves: Right"
+  },
+  {
+    "sample": "sample5.jpg",
+    "white_moves": "Up",
+    "corners": "Four corners detected automatically. Click the image to replace them manually, or analyze this position.",
+    "fen": "8/1B5p/8/4k3/P7/3N4/8/8 w - - 0 1",
+    "status": "Invalid chess position (castling ignored, pieces not on home squares: KQkq)",
+    "lichess": "https://lichess.org/analysis/8/1B5p/8/4k3/P7/3N4/8/8_w_-_-_0_1",
+    "details": "Corners: corner model (4); piece detections: 6; occupied squares: 5; white moves: Up"
+  },
+  {
+    "sample": "sample5.jpg (manual corners)",
+    "white_moves": "Up",
+    "fen": "8/7p/1B6/8/4k3/1P6/B3N3/8 w - - 0 1",
+    "status": "Invalid chess position (castling ignored, pieces not on home squares: KQkq)",
+    "lichess": "https://lichess.org/analysis/8/7p/1B6/8/4k3/1P6/B3N3/8_w_-_-_0_1",
+    "details": "Corners: manual corners (4); piece detections: 6; occupied squares: 6; white moves: Up"
+  }
+]

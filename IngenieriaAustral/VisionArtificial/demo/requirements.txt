@@ -1,0 +1,9 @@
+# Only to regenerate demo/assets with demo/tools/*.py (the page itself is static HTML).
+opencv-python
+numpy
+scikit-learn
+pandas
+joblib
+ultralytics
+python-chess
+gradio

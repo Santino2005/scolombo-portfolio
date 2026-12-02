@@ -15,7 +15,7 @@ A collection of personal and academic projects showcasing experience in software
 ### Estructura del repositorio
 | Carpeta | Contenido |
 | --- | --- |
-| [`Hackathons/`](./Hackathons) | [AUREA](./Hackathons/AUREA) (HackAI 2026), [Vinchi](./Hackathons/Vinchi) (Midnight Hackathon) y [QuantumJam 2026](./Hackathons/QuantumJam), cada uno con video demo |
+| [`Hackathons/`](./Hackathons) | [AUREA](./Hackathons/AUREA) (HackAI 2026), [Vinchi](./Hackathons/Vinchi) (Midnight Hackathon), [QuantumJam 2026](./Hackathons/QuantumJam) y [Segundos FC](./Hackathons/SegundosFC) (Tu tiempo, tu Mundial), cada uno con video demo |
 | [`Challenges/`](./Challenges) | Challenges técnicos de búsquedas: [GenoPass PRO](./Challenges/GenoPass), [Besysoft](./Challenges/BesysoftChallenge) y [Sirius](./Challenges/SiriusChallenge) |
 | [`IngenieriaAustral/`](./IngenieriaAustral) | Proyectos de la carrera: UberClocked, Baby-IO, Algorithms, ajedrez, ta-te-ti inmutable y el [plan de estudios](./IngenieriaAustral/PlanDeEstudio.png) |
 | [`MobileApp/`](./MobileApp), [`Tome/`](./Tome) | ZeroDebt (APK) y Tome |
@@ -136,7 +136,7 @@ A collection of personal and academic projects showcasing experience in software
 **Personal Website:** [https://scolombo-portfolio3.vercel.app/](https://scolombo-portfolio3.vercel.app/)
 
 ### Repository layout
-- [`Hackathons/`](./Hackathons): AUREA (HackAI 2026), Vinchi (Midnight Hackathon) and QuantumJam 2026, each with a demo video.
+- [`Hackathons/`](./Hackathons): AUREA (HackAI 2026), Vinchi (Midnight Hackathon), QuantumJam 2026 and Segundos FC (Tu tiempo, tu Mundial), each with a demo video.
 - [`Challenges/`](./Challenges): hiring challenges, GenoPass PRO, Besysoft and Sirius.
 - [`IngenieriaAustral/`](./IngenieriaAustral): university projects, UberClocked, Baby-IO, Algorithms, chess, immutable tic-tac-toe and the study plan.
 - [`MobileApp/`](./MobileApp), [`Tome/`](./Tome), [`web/`](./web): ZeroDebt, Tome and this portfolio.

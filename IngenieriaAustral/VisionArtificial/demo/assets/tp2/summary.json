@@ -1,0 +1,44 @@
+{
+  "dataset_rows": 55,
+  "loo_accuracy": 0.745,
+  "images_classified": 57,
+  "images_correct": 55,
+  "rotation": [
+    {
+      "angle": 0,
+      "hu": [
+        2.975,
+        6.26,
+        9.643
+      ],
+      "predicted": "teewee"
+    },
+    {
+      "angle": 45,
+      "hu": [
+        2.974,
+        6.259,
+        9.641
+      ],
+      "predicted": "teewee"
+    },
+    {
+      "angle": 90,
+      "hu": [
+        2.975,
+        6.26,
+        9.643
+      ],
+      "predicted": "teewee"
+    },
+    {
+      "angle": 135,
+      "hu": [
+        2.974,
+        6.259,
+        9.641
+      ],
+      "predicted": "teewee"
+    }
+  ]
+}
