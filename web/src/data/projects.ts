@@ -102,7 +102,7 @@ export const projects: Project[] = [
       "Ratings recomputed inside transactions, and product analytics events in Mixpanel.",
       "Web push notifications through the service worker, and an admin page that shares open trips over WhatsApp.",
     ],
-    role: "Developer on a team of about eight. 220 commits across the app and the backend since October 2026.",
+    role: "Developer on a team of about eight. 220 commits across the app and the backend since September 2026.",
     stack: ["Flutter", "Dart", "Firebase", "Cloud Functions", "Firestore", "Node.js", "Jest", "Mixpanel", "GitHub Actions"],
     links: [],
     privateNote: "Company repositories; the code isn't public.",

@@ -40,6 +40,13 @@ const timelineItems: TimelineItem[] = [
       "Universidad Austral's AI hackathon. A layer over SIU Guaraní and Moodle that keeps campus access in sync with academic records and removes manual work from the Student Office.",
   },
   {
+    date: "Sep 2026 – Present",
+    title: "CityPooling · Full-Stack Developer",
+    category: "Work",
+    description:
+      "Carpooling platform for daily commutes and company trips. Development of the Flutter web and mobile app and the Firebase backend for bookings, payments and notifications.",
+  },
+  {
     date: "Aug – Dec 2026",
     title: "Computer Vision coursework",
     category: "University",
@@ -59,13 +66,6 @@ const timelineItems: TimelineItem[] = [
     category: "Hackathon",
     description:
       "Private payments with advanced yield on Midnight, a data-protection blockchain: Compact smart contracts and zero-knowledge proofs keep amounts and recipients off the public ledger.",
-  },
-  {
-    date: "Jun 2026 – Present",
-    title: "CityPooling · Full-Stack Developer",
-    category: "Work",
-    description:
-      "Carpooling platform for daily commutes and company trips. Development of the Flutter web and mobile app and the Firebase backend for bookings, payments and notifications.",
   },
   {
     date: "May 2026",
